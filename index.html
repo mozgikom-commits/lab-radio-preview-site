@@ -209,7 +209,7 @@ body.lite .glow{opacity:.55}
 </style>
 </head>
 <body data-theme="future">
-<div class="demo-badge">Демо-прототип V2 · данные вымышленные · не production · <b id="verBadge" data-version="r2">r1</b></div>
+<div class="demo-badge">Демо-прототип V2 · данные вымышленные · не production · <b id="verBadge" data-version="r2">r2</b></div>
 <div id="bgfx"></div>
 <canvas id="particles" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
@@ -675,7 +675,7 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches){ lite=true; document.
 /* ---------- init ---------- */
 applyLang(); syncTrack(); renderQueue(); renderVotes(); renderChat(); applyLite();
 drawWave(); drawParticles(); drawVU();
-window.__RADIO={Audio, UI, setTheme, version:"r1", get state(){return {playing:Audio.playing, offset:Audio.offset, theme:document.body.dataset.theme, sources:Audio.source?1:0};}};
+window.__RADIO={Audio, UI, setTheme, version:"r2", get state(){return {playing:Audio.playing, offset:Audio.offset, theme:document.body.dataset.theme, sources:Audio.source?1:0};}};
 })();
 </script>
 <script>
