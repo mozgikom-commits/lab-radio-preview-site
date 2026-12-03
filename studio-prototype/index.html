@@ -202,9 +202,9 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 
 /* RADIO-BORYA-LAYOUT: волна слева, плеер по центру, «Далее» + чат справа */
 .stage.studio{grid-template-columns:minmax(0,1.32fr) minmax(340px,1fr)!important;
-  grid-template-areas:"hero chat" "player chat" "queue queue"!important;
+  grid-template-areas:"hero side" "player side" "queue queue"!important;
   grid-template-rows:auto auto auto!important;grid-auto-rows:min-content!important;
-  align-items:start;gap:16px}
+  align-items:start;gap:16px;align-content:start}
 .studio .feature{grid-area:hero;display:flex;flex-direction:column;justify-content:flex-end}
 /* волна в пространстве: canvas остаётся фоном секции */
 .studio .hero-stack{grid-area:player;display:flex;flex-direction:column;align-items:center;
@@ -239,11 +239,12 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .messages .avatar{background:var(--nick,#d3fcfb);color:#0b1020}
 @media(max-width:900px){
   .stage.studio{grid-template-columns:1fr!important;
-    grid-template-areas:"hero" "player" "chat" "queue"!important;
-    grid-template-rows:auto auto auto auto!important}
+    grid-template-areas:"nextup" "hero" "player" "chat" "queue"!important;
+    grid-template-rows:auto auto auto auto auto!important}
+  .studio .nextup{grid-area:nextup!important;margin-top:0!important}
   .studio .feature{grid-area:hero!important}
   .studio .hero-stack{grid-area:player!important}
-  .studio .chatwrap{grid-area:chat!important;max-height:none!important}
+  .studio .chatwrap{grid-area:chat!important;max-height:none!important;margin-top:0!important}
   .studio .queuebox{grid-area:queue!important}
   .studio .chatwrap{max-height:none;min-height:52svh}
 }
@@ -277,6 +278,23 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .tgfallback[hidden]{display:none}
 .tgfallback p{margin:0 0 8px;color:#c2cae0}
 .tgfallback a{display:block;margin-bottom:10px;color:var(--a);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+
+/* RADIO-NEXT-MOBILE: «Далее в эфире» — одна разметка, два места */
+.studio .nextup{grid-area:side!important;align-self:start!important;justify-self:stretch;position:relative;z-index:2;margin-bottom:0!important;
+  display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;
+  border:1px solid #ffffff26;background:#ffffff08;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:#aab3c9;height:auto!important;max-height:none;
+  margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio .nextup b{color:#f2f6ff;letter-spacing:-.01em;text-transform:none;font-size:13px;
+  overflow:hidden;text-overflow:ellipsis}
+/* чат смещается на вторую строку правой колонки */
+.studio .chatwrap{grid-area:side!important;margin-top:50px;align-self:start}
+@media(max-width:900px){
+  /* на мобильном: короткая строка под шапкой, перед волной */
+  .studio .nextup{grid-area:nextup!important;margin:0 0 8px!important;padding:8px 12px!important;
+    font-size:10px!important;letter-spacing:.12em!important;border-radius:11px!important}
+  .studio .nextup b{font-size:12px!important}
+}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -303,7 +321,8 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.8v14.4L16 12zM17.5 5h2.5v14h-2.5z"/></svg></button>
 <button id="playlistBtn" class="subtle iconbtn" type="button" aria-label="Плейлист" aria-expanded="false" aria-controls="playlist" title="Плейлист"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7"/><circle cx="18" cy="16" r="2.4"/><path d="M20.4 16V8.5l-2.4.7"/></svg></button><button id="sound" class="subtle iconbtn" type="button" aria-label="Отключить звук" title="Отключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
-<div class="chatwrap"><div class="nextup" id="nextup"><span data-i18n="nextUp">Далее в эфире</span> <b id="nextTrack">—</b></div>
+<div class="nextup" id="nextup"><span data-i18n="nextUp">Далее в эфире</span> <b id="nextTrack">—</b></div>
+<div class="chatwrap">
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
 <header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span><span class="badge-new" id="newBadge" hidden>Новое сообщение</span></header>
 <p class="subcopy">Слушайте и общайтесь на одном экране.</p>
