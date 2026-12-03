@@ -262,6 +262,21 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 /* RADIO-BORYA-LAYOUT: волна в пространстве — без рамки сцены (RADIO-5SEC) */
 .studio .feature{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .studio .feature:after{display:none!important}
+
+/* RADIO-TELEGRAM: функциональная ссылка с отмеченным названием канала */
+.tglink{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.tglink .tghandle{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--a);opacity:.9}
+.tglink .tgarrow{width:12px;height:12px;opacity:.7;flex:none}
+.tglink:hover .tghandle{opacity:1}
+.tglink:hover .tgarrow{opacity:1}
+@media(max-width:560px){.tglink .tghandle{display:none}}
+
+.tgfallback{position:absolute;top:calc(100% + 10px);right:clamp(16px,4vw,60px);z-index:45;
+  width:min(320px,calc(100vw - 32px));border:1px solid #ffffff3a;border-radius:14px;padding:14px;
+  background:linear-gradient(176deg,#232a44,#12172b);box-shadow:0 20px 50px #04060fcc;font-size:13px}
+.tgfallback[hidden]{display:none}
+.tgfallback p{margin:0 0 8px;color:#c2cae0}
+.tgfallback a{display:block;margin-bottom:10px;color:var(--a);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -270,7 +285,7 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="switch" role="group" aria-label="Оформление эфира">
 <button type="button" data-theme="classic" aria-pressed="false">Classic</button><button type="button" data-theme="retro" aria-pressed="false">Retro</button><button type="button" data-theme="future" aria-pressed="true">Future</button>
 </div>
-<button class="support" type="button" id="support" data-i18n="donate">♡ Донат</button><div class="switch" role="group" aria-label="Язык интерфейса"><button type="button" data-lang-btn="ru" aria-pressed="true">RU</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div><a class="pill" id="tgLink" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Telegram-канал станции (ссылка не подтверждена)">Telegram</a><button class="pill" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="app">Приложение</button></header>
+<button class="support" type="button" id="support" data-i18n="donate">♡ Донат</button><div class="switch" role="group" aria-label="Язык интерфейса"><button type="button" data-lang-btn="ru" aria-pressed="true">RU</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div><a class="pill tglink" id="tgLink" href="https://t.me/radio_borya" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал Radio Borya (@radio_borya), откроется в новой вкладке"><span class="tglabel" data-i18n="tg">Telegram</span><span class="tghandle" aria-hidden="true">@radio_borya</span><svg class="tgarrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><button class="pill" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="app">Приложение</button></header>
 <div class="apppanel" id="appPanel" hidden role="dialog" aria-labelledby="appTitle"><h3 id="appTitle" data-i18n="appTitle">Приложение</h3><p id="appStatus" data-i18n="appStatus">Нативного приложения Radio Borya пока нет. Демо работает в браузере; установка не предлагается.</p><p class="appnote" data-i18n="appNote">Это демо-макет. Ссылки появятся только после публикации официального приложения.</p><button class="pill" type="button" id="appClose" data-i18n="close">Закрыть</button></div>
 <main id="stage" class="stage studio" data-phase="0" aria-label="Radio Borya">
 <section class="feature" aria-labelledby="radio-title">
@@ -746,11 +761,48 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
   }
   document.querySelectorAll("[data-lang-btn]").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.langBtn)));
 
-  /* ---- Telegram: только подтверждённая публичная ссылка ---- */
-  const TG="";  // заполняется владельцем: https://t.me/radio_borya после подтверждения
+  /* ---- Telegram: подтверждённый адрес канала (из опубликованного JS radioborya.top) ---- */
+  const TG="https://t.me/radio_borya";
   const tg=$("#tgLink");
-  if(TG){ tg.href=TG; tg.removeAttribute("aria-disabled"); tg.setAttribute("aria-label","Telegram: Radio Borya"); }
-  else { tg.removeAttribute("href"); tg.addEventListener("click",e=>e.preventDefault()); }
+  if(tg){
+    tg.href=TG;
+    tg.removeAttribute("aria-disabled");
+    // Нативный переход по target=_blank НЕ перехватываем: в обычном браузере
+    // и в Tilda он работает штатно. В строгом sandbox, где новое окно
+    // блокируется, показываем явную копируемую ссылку как подсказку —
+    // без preventDefault и без расширения разрешений.
+    tg.addEventListener("click", ()=>{
+      const here=location.href;
+      setTimeout(()=>{
+        // вкладка осталась на месте => новое окно заблокировано sandbox'ом
+        if(location.href===here) showTgFallback();
+      }, 700);
+    });
+  }
+  function showTgFallback(){
+    let box=document.getElementById("tgFallback");
+    if(!box){
+      box=document.createElement("div");
+      box.id="tgFallback";
+      box.className="tgfallback";
+      box.setAttribute("role","dialog");
+      box.setAttribute("aria-label","Ссылка на Telegram-канал");
+      const p=document.createElement("p");
+      p.textContent = (document.documentElement.lang==="en")
+        ? "The new window was blocked. Open the channel manually:"
+        : "Новое окно заблокировано. Откройте канал вручную:";
+      const a=document.createElement("a");
+      a.href=TG; a.target="_blank"; a.rel="noopener noreferrer";
+      a.textContent="t.me/radio_borya";
+      const btn=document.createElement("button");
+      btn.type="button"; btn.className="pill"; btn.textContent="OK";
+      btn.onclick=()=>{ box.hidden=true; tg.focus(); };
+      box.append(p,a,btn);
+      document.querySelector(".top").appendChild(box);
+    }
+    box.hidden=false;
+    box.querySelector("a").focus();
+  }
 
   /* ---- Приложение: честный статус, без установки ---- */
   const panel=$("#appPanel"), btn=$("#appBtn");
