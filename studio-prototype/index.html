@@ -346,13 +346,27 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .wave-top .nextslot{display:inline-flex;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 .wave-top .nextline{white-space:nowrap}
 @media(max-width:800px){.wave-top .nextline{white-space:normal}}
+#upcoming{display:none!important}
+#nextup{position:absolute;right:clamp(16px,4vw,48px);top:70px;z-index:6;font:400 13px/1.4 inherit;color:#aeb7c9;background:none;border:0;box-shadow:none;padding:4px 2px}
+#nextup b{font-weight:500;color:#e8ecf5}
+.donate-under-chat{max-width:640px;margin:10px 0 0 auto;display:flex;justify-content:flex-end}
+.donate-under-chat .support{background:none!important;border:0!important;box-shadow:none!important;color:#c9b8b8!important;font:400 13px/1.4 inherit!important;min-height:44px!important;padding:0 6px!important}
+@media(max-width:800px){
+ #nextup{position:static;order:-1;margin:0 0 6px;padding:2px;text-align:left}
+ .donate-under-chat{justify-content:flex-start;margin-left:0}
+}
+.donate-under-chat .support{position:static!important;display:inline-flex!important;right:auto!important;top:auto!important}
+@media(max-width:800px){#nextup{margin-top:64px!important}}
+.donate-under-chat{grid-area:auto!important;position:relative!important;inset:auto!important;align-self:end}
+#queue .qfoot{display:flex!important;position:relative;align-items:center;gap:8px;margin-top:6px}
+@media(max-width:800px){#queue .qfoot{flex-wrap:wrap;max-width:100%}#queue .qfoot .support{font-size:12px!important;padding:0 4px!important}}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
 <header class="top">
 <a class="brand" href="#start" aria-label="Radio Borya, на первый экран"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 13h4l3-7 4 13 4-16 3 12 3-4h3"/></svg> Radio Borya <small>• ДЕМО</small></a>
 
-<button class="support" type="button" id="support" data-i18n="donate">♡ Донат</button><div class="switch" role="group" aria-label="Язык интерфейса"><button type="button" data-lang-btn="ru" aria-pressed="true">RU</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div><a class="pill tglink" id="tgLink" href="https://t.me/radio_borya" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал Radio Borya (@radio_borya), откроется в новой вкладке"><span class="tglabel" data-i18n="tg">Telegram</span><span class="tghandle" aria-hidden="true">@radio_borya</span><svg class="tgarrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><button class="pill" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="app">Приложение</button></header>
+<div class="switch" role="group" aria-label="Язык интерфейса"><button type="button" data-lang-btn="ru" aria-pressed="true">RU</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div><a class="pill tglink" id="tgLink" href="https://t.me/radio_borya" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал Radio Borya (@radio_borya), откроется в новой вкладке"><span class="tglabel" data-i18n="tg">Telegram</span><span class="tghandle" aria-hidden="true">@radio_borya</span><svg class="tgarrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><button class="pill" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="app">Приложение</button></header>
 <div class="apppanel" id="appPanel" hidden role="dialog" aria-labelledby="appTitle"><h3 id="appTitle" data-i18n="appTitle">Приложение</h3><p id="appStatus" data-i18n="appStatus">Нативного приложения Radio Borya пока нет. Демо работает в браузере; установка не предлагается.</p><p class="appnote" data-i18n="appNote">Это демо-макет. Ссылки появятся только после публикации официального приложения.</p><button class="pill" type="button" id="appClose" data-i18n="close">Закрыть</button></div>
 <main id="stage" class="stage studio" data-phase="0" aria-label="Radio Borya">
 <section class="feature" aria-labelledby="radio-title">
@@ -361,7 +375,7 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <a href="#chat" class="pill quicklinks">Чат ↓</a>
 <div class="wave-top"><div class="switch" role="group" aria-label="Оформление эфира">
 <button type="button" data-theme="classic" aria-pressed="false">Classic</button><button type="button" data-theme="retro" aria-pressed="false">Retro</button><button type="button" data-theme="future" aria-pressed="true">Future</button>
-</div><span class="nextslot"><button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button></span></div>
+</div></div>
 <button id="play" class="core" style="top:auto;bottom:20px;transform:translateX(-50%)" type="button" aria-label="Включить музыку"></button><label class="main-hint" for="play">НАЖМИТЕ PLAY</label>
 <div class="caption"><b id="introTitle">Brain Dance</b><small id="introArtist"></small></div>
 <div class="mode-label"><div class="eyebrow" id="modeName">Future</div><small id="modeCopy">Свет, глубина и ритм</small></div>
@@ -374,6 +388,7 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <button id="playlistBtn" class="subtle iconbtn" type="button" aria-label="Плейлист" aria-expanded="false" aria-controls="playlist" title="Плейлист"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7"/><circle cx="18" cy="16" r="2.4"/><path d="M20.4 16V8.5l-2.4.7"/></svg></button><button id="sound" class="subtle iconbtn" type="button" aria-label="Отключить звук" title="Отключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
 <div class="playlist" id="playlist" hidden><div class="track-list" id="tracks"></div></div>
+<button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button>
 <div class="nextup" id="nextup"><span data-i18n="nextUp">Далее в эфире</span> <b id="nextTrack">—</b></div>
 <div class="chatwrap">
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
@@ -384,11 +399,12 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
 <div class="actions"><button id="demoIncoming" class="pill" type="button">Показать эффект</button></div>
 </section>
+
 </div>
 <section class="queuebox" id="queue" aria-label="Очередь эфира">
 
 
-<div class="qfoot"><button id="request" class="linklike" type="button">Предложить трек</button><span aria-hidden="true">·</span><button id="credits" class="linklike" type="button">Авторы и лицензии</button></div>
+<div class="qfoot"><button class="support" type="button" id="support" data-i18n="donate">♡ Донат</button><button id="request" class="linklike" type="button">Предложить трек</button><span aria-hidden="true">·</span><button id="credits" class="linklike" type="button">Авторы и лицензии</button></div>
 <p class="subcopy" id="local-suggestion" hidden></p></section>
 <div id="toast" class="toast" role="status" hidden></div>
 <div class="chatfx" id="chatfx" aria-hidden="true" hidden></div><audio id="audio" preload="none"></audio>
