@@ -85,22 +85,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-offset:3px}
 <div class="transport active" id="transport" role="group" aria-label="Плеер">
 <button id="mini" class="round" type="button" aria-label="Воспроизвести"></button><div class="meta"><b id="song"></b><small id="artist"></small></div>
 <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в треке"/><span id="timer" class="timer">0:00</span>
-<button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек">⏭</button>
+<button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.8v14.4L16 12zM17.5 5h2.5v14h-2.5z"/></svg></button>
 <button id="sound" class="subtle" type="button" aria-label="Отключить звук" title="Отключить звук">◖))</button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
 <header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span></header>
 <p class="subcopy">Слушайте и общайтесь на одном экране.</p>
 <ul id="messages" class="messages" role="log" aria-label="Сообщения тестового чата" aria-live="polite" tabindex="0"></ul>
-<form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="submit">Отправить</button></form>
+<form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="button" id="chatSend">Отправить</button></form>
 <div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
 </section>
 <section class="surface queuebox" id="queue" aria-labelledby="queue-title"><div class="qhead"><div><div class="panel-eyebrow">ТРИ ДЕМОТРЕКА</div><h2 id="queue-title">Очередь эфира</h2><p class="subcopy" id="upcoming">Далее: Clean Soul</p></div><div class="actions"><button id="request" class="pill" type="button">＋ Предложить трек</button><button id="credits" class="pill" type="button">Авторы и лицензии</button></div></div><div class="track-list" id="tracks"></div><p class="subcopy" id="local-suggestion" hidden></p></section>
 <div id="toast" class="toast" role="status" hidden></div><audio id="audio" preload="none"></audio>
 </main></div>
 <dialog id="donate"><h3>Поддержать Радио Боря</h3><p>Это ссылка оригинальной станции на DonationAlerts. Демо не принимает платежи.</p><input id="donateUrl" aria-label="Ссылка на DonationAlerts" value="https://www.donationalerts.com/r/borik777" readonly><p id="donateStatus" role="status">Если копирование недоступно, выделите и скопируйте адрес вручную.</p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button><button id="copyDonate" class="pill" type="button">Скопировать ссылку</button></div></dialog>
-<dialog id="nick"><form id="nickform"><h3>Как к вам обращаться?</h3><p>Имя нужно только для сообщений в чате.</p><input id="name" aria-label="Ник" placeholder="Ваш ник" minlength="2" maxlength="24" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="submit">Войти в чат</button></div></form></dialog>
-<dialog id="ask"><form id="askform"><h3>Предложить трек</h3><p>Только демонстрация: запрос не отправляется заказчику или студии.</p><input id="suggest" aria-label="Название трека" placeholder="Исполнитель и название" maxlength="100" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="submit">Сохранить в демо</button></div></form></dialog>
+<dialog id="nick"><form id="nickform"><h3>Как к вам обращаться?</h3><p>Имя нужно только для сообщений в чате.</p><input id="name" aria-label="Ник" placeholder="Ваш ник" minlength="2" maxlength="24" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="button" id="nickSend">Войти в чат</button></div></form></dialog>
+<dialog id="ask"><form id="askform"><h3>Предложить трек</h3><p>Только демонстрация: запрос не отправляется заказчику или студии.</p><input id="suggest" aria-label="Название трека" placeholder="Исполнитель и название" maxlength="100" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="button" id="suggestSend">Сохранить в демо</button></div></form></dialog>
 <dialog id="legal"><h3>Музыка в демо</h3><p id="creditsList"></p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button></div></dialog>
 <script>
 "use strict";
@@ -200,13 +200,19 @@ for(const [i,t] of tracks.entries()){
 }
 function appendMessage(n,t){const l=$("#messages"),li=document.createElement("li"),avatar=document.createElement("span"),block=document.createElement("div"),name=document.createElement("b"),copy=document.createElement("p");avatar.className="avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent=Array.from(n)[0]?.toUpperCase()||"•";name.textContent=n;copy.textContent=t;block.append(name,copy);li.append(avatar,block);l.append(li);while(l.children.length>50)l.firstElementChild.remove();}
 function send(s){appendMessage(chatName,s);$("#chatinput").value="";$("#messages").scrollTop=$("#messages").scrollHeight;$("#chatinput").focus();}
-$("#sendform").onsubmit=e=>{e.preventDefault();const s=$("#chatinput").value.trim();if(!s)return;if(!chatName){deferred=s;$("#nick").showModal();return;}send(s);};
-$("#nickform").onsubmit=e=>{e.preventDefault();chatName=$("#name").value.trim();if(chatName.length<2)return;$("#nick").close();if(deferred){send(deferred);deferred="";}};
+function submitChat(){const s=$("#chatinput").value.trim();if(!s)return;if(!chatName){deferred=s;$("#nick").showModal();return;}send(s);}
+function submitNick(){chatName=$("#name").value.trim();if(chatName.length<2)return;$("#nick").close();if(deferred){send(deferred);deferred="";}}
 $("#support").onclick=()=>$("#donate").showModal();
 $("#donateUrl").onclick=e=>e.target.select();
 $("#copyDonate").onclick=async()=>{const el=$("#donateUrl");try{await navigator.clipboard.writeText(el.value);$("#donateStatus").textContent="Ссылка скопирована.";}catch{el.focus();el.select();$("#donateStatus").textContent="Скопируйте выделенную ссылку вручную.";}}; 
 $("#request").onclick=()=>$("#ask").showModal();
-$("#askform").onsubmit=e=>{e.preventDefault();if(!$("#suggest").value.trim())return;const label=$("#suggest").value.trim();$("#ask").close();$("#suggest").value="";$("#local-suggestion").hidden=false;$("#local-suggestion").textContent="Ваше предложение: "+label+" (не отправлено)";notify("Предложение сохранено в этом окне.");};
+function submitSuggestion(){if(!$("#suggest").value.trim())return;const label=$("#suggest").value.trim();$("#ask").close();$("#suggest").value="";$("#local-suggestion").hidden=false;$("#local-suggestion").textContent="Ваше предложение: "+label+" (не отправлено)";notify("Предложение сохранено в этом окне.");}
+for(const [input,button,handle] of [["#chatinput","#chatSend",submitChat],["#name","#nickSend",submitNick],["#suggest","#suggestSend",submitSuggestion]]){
+ $(button).addEventListener("click",handle);
+ $(input).addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();handle();}});
+}
+for(const form of $("form"))form.addEventListener("submit",e=>e.preventDefault());
+$("#nick").addEventListener("close",()=>{deferred="";});
 $("#credits").onclick=()=>$("#legal").showModal();
 for(const el of $$(".close"))el.onclick=()=>el.closest("dialog").close();
 for(const t of tracks){
