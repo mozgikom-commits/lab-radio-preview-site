@@ -360,6 +360,41 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .donate-under-chat{grid-area:auto!important;position:relative!important;inset:auto!important;align-self:end}
 #queue .qfoot{display:flex!important;position:relative;align-items:center;gap:8px;margin-top:6px}
 @media(max-width:800px){#queue .qfoot{flex-wrap:wrap;max-width:100%}#queue .qfoot .support{font-size:12px!important;padding:0 4px!important}}
+/* ===== RADIO-DUPLICATE-PLAY-20261203: единственные видимые органы управления =====
+   Старые #play (.core), .main-hint и #transport не должны рисоваться и получать
+   фокус ни в какой теме/ширине/фазе. Правила намеренно самые специфичные и
+   с !important, чтобы победить старые !important-правила .stage.notched/.core
+   и inline-стили. JS-крючки (#play) сохраняются — элемент остаётся в DOM. */
+html body #stage .core,
+html body #stage .core:not([hidden]),
+html body #stage.notched .core,
+html body #stage:not([data-phase="0"]) .core,
+html body .studio .core,
+html body #stage .main-hint,
+html body #stage.notched .main-hint,
+html body #stage:not([data-phase="0"]) .main-hint,
+html body .studio .main-hint,
+html body #stage #transport,
+html body #stage .transport,
+html body #stage .transport.active,
+html body .studio .transport,
+html body .studio .transport.active{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  position:absolute!important;
+  left:-9999px!important;
+  top:auto!important;
+  width:0!important;height:0!important;
+  min-width:0!important;min-height:0!important;
+  max-width:0!important;max-height:0!important;
+  margin:0!important;padding:0!important;
+  border:0!important;overflow:hidden!important;
+  transform:none!important;
+  clip-path:inset(50%)!important;
+  inset:auto auto auto -9999px!important;
+}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -926,6 +961,22 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
   // синхронизация, если состояние меняет исходная кнопка
   if(orig) new MutationObserver(sync).observe(orig,{attributes:true,attributeFilter:["aria-expanded"]});
   sync();
+})();
+
+
+/* RADIO-DUPLICATE-PLAY: старые контролы не должны получать фокус */
+(function(){
+  const kill=["#play",".main-hint","#transport"];
+  function enforce(){
+    for(const sel of kill){
+      document.querySelectorAll(sel).forEach(el=>{
+        if(el.getAttribute("tabindex")!=="-1") el.setAttribute("tabindex","-1");
+        if(!el.hasAttribute("aria-hidden")) el.setAttribute("aria-hidden","true");
+      });
+    }
+  }
+  enforce();
+  new MutationObserver(enforce).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["tabindex"]});
 })();
 
 </script>
