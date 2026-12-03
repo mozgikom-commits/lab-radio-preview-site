@@ -24,7 +24,7 @@ body{background:#080b14}
 .feature .core{top:57%;width:clamp(145px,15vw,226px)}
 .feature .main-hint{top:calc(57% + clamp(56px,6.6vw,89px));left:50%}
 .feature .caption{left:5%;bottom:22px;max-width:60%}.feature .mode-label{right:5%;bottom:22px;text-align:right}
-.studio .transport,.studio .transport.active{grid-area:controls;position:relative;inset:auto;transform:none;width:100%;min-height:60px;border-radius:19px;visibility:visible;opacity:1;align-self:start;padding:7px;gap:8px;background:#111729}
+.studio .transport,.studio .transport.active{display:none!important;grid-area:auto;position:relative;inset:auto;transform:none;width:100%;min-height:60px;border-radius:19px;visibility:visible;opacity:1;align-self:start;padding:7px;gap:8px;background:#111729}
 .studio .transport .meta{flex:1;min-width:0}.studio .transport .meta b,.studio .transport .meta small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .studio .transport .seek{min-width:25px;width:clamp(34px,10vw,128px);flex:none}.studio .transport .timer{font-size:11px;font-variant-numeric:tabular-nums}
 .studio .transport .volume{width:53px;accent-color:var(--a);margin:0 6px 0 0}.studio .transport button{touch-action:manipulation}.studio .transport .subtle{min-width:34px;min-height:42px}
@@ -199,6 +199,69 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .stage .core{bottom:20px!important}
 @media(max-width:800px){.stage .core{bottom:14px!important}}
 .main-hint{bottom:118px!important}
+
+/* RADIO-BORYA-LAYOUT: волна слева, плеер по центру, «Далее» + чат справа */
+.stage.studio{grid-template-columns:minmax(0,1.32fr) minmax(340px,1fr)!important;
+  grid-template-areas:"hero chat" "player chat" "queue queue"!important;
+  grid-template-rows:auto auto auto!important;grid-auto-rows:min-content!important;
+  align-items:start;gap:16px}
+.studio .feature{grid-area:hero;display:flex;flex-direction:column;justify-content:flex-end}
+/* волна в пространстве: canvas остаётся фоном секции */
+.studio .hero-stack{grid-area:player;display:flex;flex-direction:column;align-items:center;
+  gap:10px;width:100%;padding:2px 4px 0}
+/* тонкая линия прогресса */
+.studio .progressline{width:100%;height:2px;border-radius:2px;background:#ffffff1f;position:relative;overflow:hidden}
+.studio .progressline i{position:absolute;inset:0 auto 0 0;width:0;background:var(--a);transition:width .25s linear}
+/* крупный лёгкий Play/Pause по центру */
+.studio .bigplay{width:clamp(58px,7vw,74px);height:clamp(58px,7vw,74px);border-radius:50%;
+  border:1px solid #ffffff3a;background:radial-gradient(ellipse at 50% 40%,#ffffff14,#ffffff05 70%);
+  display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s}
+.studio .bigplay:hover{transform:scale(1.05);border-color:#ffffff66}
+.studio .bigplay svg{width:46%;height:46%;fill:#f2f6ff}
+/* тонкая линия громкости */
+.studio .volline{display:flex;align-items:center;gap:9px;width:100%}
+.studio .volline input{flex:1;height:2px;accent-color:var(--a);cursor:pointer}
+.studio .volline span{font-size:10px;color:#a9b2c8;letter-spacing:.1em}
+/* «Далее в эфире» */
+.studio .queuebox{grid-area:queue!important;position:relative;z-index:1;margin-top:4px}
+.studio .nextup{grid-area:auto!important;justify-self:stretch;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff08;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#aab3c9}
+.studio .nextup b{color:#f2f6ff;letter-spacing:-.01em;text-transform:none;font-size:13px}
+.studio .chatpanel{grid-area:auto;align-self:stretch;height:100%;max-height:none;
+  position:static;inset:auto;width:auto;display:flex;flex-direction:column;min-height:0}
+.studio .chatpanel .glass{flex:1;display:flex;flex-direction:column;min-height:0;max-height:none}
+.studio .chatpanel .messages{flex:1;min-height:0;overflow:auto}
+.studio .chatwrap{grid-area:chat!important;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;
+  align-self:stretch;min-height:0;max-height:calc(100svh - 150px);overflow:hidden}
+/* ник автора: стабильный цвет */
+.messages b{color:var(--nick, #d3fcfb)}
+.messages .avatar{background:var(--nick,#d3fcfb);color:#0b1020}
+@media(max-width:900px){
+  .stage.studio{grid-template-columns:1fr!important;
+    grid-template-areas:"hero" "player" "chat" "queue"!important;
+    grid-template-rows:auto auto auto auto!important}
+  .studio .feature{grid-area:hero!important}
+  .studio .hero-stack{grid-area:player!important}
+  .studio .chatwrap{grid-area:chat!important;max-height:none!important}
+  .studio .queuebox{grid-area:queue!important}
+  .studio .chatwrap{max-height:none;min-height:52svh}
+}
+
+/* RADIO-BORYA-LAYOUT: шапка и панель приложения */
+.apppanel{position:absolute;top:calc(100% + 10px);right:clamp(16px,4vw,60px);z-index:40;width:min(340px,calc(100vw - 32px));
+  border:1px solid #ffffff3a;border-radius:16px;padding:16px;background:linear-gradient(176deg,#232a44,#12172b);
+  box-shadow:0 24px 60px #04060fcc;font-size:13px}
+.apppanel[hidden]{display:none}
+.apppanel h3{margin:0 0 8px;font-size:16px;letter-spacing:-.02em}
+.apppanel p{margin:0 0 8px;color:#c2cae0;line-height:1.5}
+.apppanel .appnote{font-size:11px;color:#96a0b8}
+#tgLink[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.top{flex-wrap:wrap;gap:8px}
+
+/* RADIO-BORYA-LAYOUT: волна в пространстве — без рамки сцены (RADIO-5SEC) */
+.studio .feature{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.studio .feature:after{display:none!important}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -207,8 +270,8 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="switch" role="group" aria-label="Оформление эфира">
 <button type="button" data-theme="classic" aria-pressed="false">Classic</button><button type="button" data-theme="retro" aria-pressed="false">Retro</button><button type="button" data-theme="future" aria-pressed="true">Future</button>
 </div>
-<button class="support" type="button" id="support">♡ Донат</button>
-</header>
+<button class="support" type="button" id="support" data-i18n="donate">♡ Донат</button><div class="switch" role="group" aria-label="Язык интерфейса"><button type="button" data-lang-btn="ru" aria-pressed="true">RU</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div><a class="pill" id="tgLink" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Telegram-канал станции (ссылка не подтверждена)">Telegram</a><button class="pill" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="app">Приложение</button></header>
+<div class="apppanel" id="appPanel" hidden role="dialog" aria-labelledby="appTitle"><h3 id="appTitle" data-i18n="appTitle">Приложение</h3><p id="appStatus" data-i18n="appStatus">Нативного приложения Radio Borya пока нет. Демо работает в браузере; установка не предлагается.</p><p class="appnote" data-i18n="appNote">Это демо-макет. Ссылки появятся только после публикации официального приложения.</p><button class="pill" type="button" id="appClose" data-i18n="close">Закрыть</button></div>
 <main id="stage" class="stage studio" data-phase="0" aria-label="Radio Borya">
 <section class="feature" aria-labelledby="radio-title">
 <canvas id="water" aria-hidden="true"></canvas>
@@ -218,12 +281,14 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="caption"><b id="introTitle">Brain Dance</b><small id="introArtist"></small></div>
 <div class="mode-label"><div class="eyebrow" id="modeName">Future</div><small id="modeCopy">Свет, глубина и ритм</small></div>
 </section>
+<div class="hero-stack"><div class="progressline" aria-hidden="true"><i id="progressFill"></i></div><button class="bigplay" id="bigplay" type="button" aria-label="Воспроизвести"></button><div class="volline"><span aria-hidden="true">VOL</span><input id="volline" type="range" min="0" max="100" value="72" aria-label="Громкость"/></div></div>
 <div class="transport active" id="transport" role="group" aria-label="Плеер">
 <button id="mini" class="round" type="button" aria-label="Воспроизвести"></button><div class="meta"><b id="song"></b><small id="artist"></small></div>
 <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в треке"/><span id="timer" class="timer">0:00</span>
 <button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.8v14.4L16 12zM17.5 5h2.5v14h-2.5z"/></svg></button>
 <button id="playlistBtn" class="subtle iconbtn" type="button" aria-label="Плейлист" aria-expanded="false" aria-controls="playlist" title="Плейлист"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7"/><circle cx="18" cy="16" r="2.4"/><path d="M20.4 16V8.5l-2.4.7"/></svg></button><button id="sound" class="subtle iconbtn" type="button" aria-label="Отключить звук" title="Отключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
+<div class="chatwrap"><div class="nextup" id="nextup"><span data-i18n="nextUp">Далее в эфире</span> <b id="nextTrack">—</b></div>
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
 <header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span><span class="badge-new" id="newBadge" hidden>Новое сообщение</span></header>
 <p class="subcopy">Слушайте и общайтесь на одном экране.</p>
@@ -232,6 +297,7 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
 <div class="actions"><button id="demoIncoming" class="pill" type="button">Показать эффект</button></div>
 </section>
+</div>
 <section class="queuebox" id="queue" aria-label="Очередь эфира">
 <button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button>
 
@@ -428,9 +494,10 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
   const card = document.getElementById("chat");
   let busy = false, queued = null;
 
-  const CARD_MS = 500;      // появление из света
-  const FLY_MS  = 380;      // полёт в строку
-  const TOTAL_MS = 1000;
+  const HOLD_MS = 5000;     // RADIO-5SEC: висит ~5 с после проявления
+  const CARD_MS = HOLD_MS;
+  const FLY_MS  = 420;      // мягкая посадка
+  const TOTAL_MS = CARD_MS + FLY_MS;
 
   function chatVisible(){
     const r = list.getBoundingClientRect();
@@ -485,7 +552,13 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
   }
 
   function run(name, text, opts){
-    if(busy){ queued = { name, text, opts }; return; }   // два быстрых — в очередь
+    if(busy){  // RADIO-5SEC: серия не копит хвост — пишем сразу
+      const row = realRow(name, text);
+      row.classList.add("arrive");
+      setTimeout(()=>row.classList.remove("arrive"), 900);
+      if(opts.scroll) list.scrollTop = list.scrollHeight;
+      return;
+    }
     busy = true;
     const li = null;
     if(reduce.matches){
@@ -494,7 +567,7 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
       row.classList.add("arrive");
       setTimeout(()=>row.classList.remove("arrive"), 900);
       if(opts.scroll) list.scrollTop = list.scrollHeight;
-      busy = false; drain(); return;
+      busy = false; return;
     }
     const vis = chatVisible();
     const target = (() => {
@@ -510,7 +583,7 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
       row.classList.add("arrive");
       setTimeout(()=>row.classList.remove("arrive"), 900);
       setTimeout(()=>{ badge.hidden = true; }, 3200);
-      busy = false; drain(); return;
+      busy = false; return;
     }
 
     overlay.hidden = false;
@@ -544,11 +617,10 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
       row.classList.add("arrive");
       setTimeout(()=>row.classList.remove("arrive"), 900);
       if(opts.scroll) list.scrollTop = list.scrollHeight;
-      busy = false; drain();
-    }, CARD_MS + FLY_MS);
+      busy = false;
+    }, TOTAL_MS);
   }
 
-  function drain(){ if(queued){ const q = queued; queued = null; run(q.name, q.text, q.opts); } }
 
   // публичный API: тот же эффект и для отправки пользователем, и для имитации входящего
   window.__chatMotion = {
@@ -564,6 +636,131 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
 
   // бейдж скрывается при прокрутке чата в кадр
   addEventListener("scroll", ()=>{ if(badge && !badge.hidden && chatVisible()) badge.hidden = true; }, {passive:true});
+})();
+
+
+/* ============ RADIO-BORYA-LAYOUT: связка новых контролов ============ */
+(function(){
+  const $=s=>document.querySelector(s);
+  const big=$("#bigplay"), prog=$("#progressFill"), volLine=$("#volline");
+  const volOrig=$("#volume"), seekOrig=$("#seek"), timer=$("#timer");
+  const nextTrack=$("#nextTrack");
+  if(!big) return;
+
+  // иконка Play/Pause — крупный треугольник, состояние паузы сохраняется
+  const TRI='<svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="10,5 10,27 27,16"/></svg>';
+  const PAUSE='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="5" width="5.4" height="22" rx="1.4"/><rect x="17.6" y="5" width="5.4" height="22" rx="1.4"/></svg>';
+  function syncBig(){
+    const playing = document.querySelector('#play').getAttribute('aria-label') === 'Пауза';
+    big.innerHTML = playing ? PAUSE : TRI;
+    big.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
+    big.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+  big.addEventListener("click", ()=>document.querySelector('#play').click());
+  // синхронизация с реальным состоянием (мутация aria-label на #play)
+  new MutationObserver(syncBig).observe(document.querySelector('#play'), {attributes:true, attributeFilter:['aria-label']});
+  syncBig();
+
+  // линия прогресса + громкость дублируют существующие контролы
+  function syncProgress(){
+    if(seekOrig) prog.style.width = ((Number(seekOrig.value)/1000)*100).toFixed(2)+"%";
+  }
+  if(seekOrig) seekOrig.addEventListener("input", syncProgress);
+  setInterval(syncProgress, 400);
+  if(volLine && volOrig){
+    volLine.value = volOrig.value;
+    volLine.addEventListener("input", ()=>{ volOrig.value = volLine.value; volOrig.dispatchEvent(new Event("input",{bubbles:true})); });
+    volOrig.addEventListener("input", ()=>{ if(document.activeElement!==volLine) volLine.value = volOrig.value; });
+  }
+  // «Далее в эфире»
+  function syncNext(){
+    const tracks=[...document.querySelectorAll('#tracks .track')];
+    const cur=tracks.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    if(tracks.length && nextTrack){
+      const nx = tracks[(cur+1+tracks.length)%tracks.length];
+      nextTrack.textContent = (nx.querySelector('b')?.textContent||'—').trim();
+    }
+  }
+  setInterval(syncNext, 700); syncNext();
+
+  /* ---- стабильный цвет автора: детерминированно из нормализованного ника ---- */
+  // 16 различимых оттенков, читаемых на тёмном фоне (контраст >= 4.5:1)
+  const PALETTE=['#7ee0ff','#c7ff38','#ff9ecb','#ffd479','#b3a4ff','#6ee7b7',
+                 '#fca5a5','#93c5fd','#f0abfc','#a7f3d0','#fdba74','#a5b4fc',
+                 '#67e8f9','#fde68a','#f9a8d4','#86efac'];
+  window.__nickColor=function(name){
+    const s=String(name||'').normalize('NFKC').trim().toLowerCase();
+    let h=2166136261;                        // FNV-1a — стабильно между перезагрузками
+    for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+    h^=h>>>13; h=Math.imul(h,0x5bd1e995); h^=h>>>15;   // финальный микс: меньше коллизий
+    return PALETTE[(h>>>0)%PALETTE.length];
+  };
+  function paintAuthors(){
+    document.querySelectorAll('#messages li').forEach(li=>{
+      const b=li.querySelector('b'); if(!b) return;
+      const c=window.__nickColor(b.textContent);
+      li.style.setProperty('--nick', c);
+      const av=li.querySelector('.avatar'); if(av) av.style.setProperty('--nick', c);
+    });
+  }
+  window.__paintAuthors=paintAuthors;
+  paintAuthors();
+  new MutationObserver(paintAuthors).observe(document.querySelector('#messages'), {childList:true, subtree:true});
+})();
+
+
+/* ============ RADIO-BORYA-LAYOUT: RU/EN, Telegram, Приложение ============ */
+(function(){
+  const $=s=>document.querySelector(s);
+  /* ---- локализация: без остановки музыки, только текст и aria ---- */
+  const I18N={
+    ru:{donate:"♡ Донат",app:"Приложение",appTitle:"Приложение",
+      appStatus:"Нативного приложения Radio Borya пока нет. Демо работает в браузере; установка не предлагается.",
+      appNote:"Это демо-макет. Ссылки появятся только после публикации официального приложения.",
+      close:"Закрыть",nextUp:"Далее в эфире",play:"Воспроизвести",pause:"Пауза",volume:"Громкость",
+      chatTitle:"Чат эфира",send:"Отправить",msg:"Сообщение",nick:"Ваш ник",demoTag:"Демо"},
+    en:{donate:"♡ Donate",app:"App",appTitle:"App",
+      appStatus:"There is no native Radio Borya app yet. The demo runs in the browser; no installation is offered.",
+      appNote:"This is a demo mockup. Links will appear only after an official app is published.",
+      close:"Close",nextUp:"Next on air",play:"Play",pause:"Pause",volume:"Volume",
+      chatTitle:"Live chat",send:"Send",msg:"Message",nick:"Your nick",demoTag:"Demo"}
+  };
+  let lang="ru";
+  const MAP={donate:["#support"],app:["#appBtn"],appTitle:["#appTitle"],appStatus:["#appStatus"],
+    appNote:["#appNote"],close:["#appClose"],nextUp:["#nextup span"],chatTitle:["#chat-title"],
+    demoTag:[".room-tag"]};
+  function applyLang(l){
+    lang=l; document.documentElement.lang=l;
+    document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.langBtn===l?"true":"false"));
+    const d=I18N[l];
+    for(const [k,sels] of Object.entries(MAP)) sels.forEach(s=>{const el=$(s); if(el&&d[k]) el.textContent=d[k];});
+    const send=$("#chatSend"); if(send) send.textContent=d.send;
+    const ci=$("#chatinput"); if(ci) ci.setAttribute("aria-label",d.msg);
+    const vol=$("#volline"); if(vol) vol.setAttribute("aria-label",d.volume);
+    const big=$("#bigplay"); if(big) big.setAttribute("aria-label", big.getAttribute("aria-pressed")==="true"?d.pause:d.play);
+    const play=$("#play"); if(play && play.getAttribute("aria-label")) {
+      // не трогаем состояние, только локализуем подпись
+      const isPause = play.getAttribute("aria-label")==="Пауза" || play.getAttribute("aria-label")==="Pause";
+      play.setAttribute("aria-label", isPause?d.pause:d.play);
+    }
+  }
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.langBtn)));
+
+  /* ---- Telegram: только подтверждённая публичная ссылка ---- */
+  const TG="";  // заполняется владельцем: https://t.me/radio_borya после подтверждения
+  const tg=$("#tgLink");
+  if(TG){ tg.href=TG; tg.removeAttribute("aria-disabled"); tg.setAttribute("aria-label","Telegram: Radio Borya"); }
+  else { tg.removeAttribute("href"); tg.addEventListener("click",e=>e.preventDefault()); }
+
+  /* ---- Приложение: честный статус, без установки ---- */
+  const panel=$("#appPanel"), btn=$("#appBtn");
+  btn.addEventListener("click",()=>{
+    const open=panel.hidden;
+    panel.hidden=!open; btn.setAttribute("aria-expanded", open?"true":"false");
+    if(open) panel.querySelector("#appClose").focus();
+  });
+  $("#appClose").addEventListener("click",()=>{ panel.hidden=true; btn.setAttribute("aria-expanded","false"); btn.focus(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!panel.hidden){ panel.hidden=true; btn.setAttribute("aria-expanded","false"); btn.focus(); }});
 })();
 
 </script>
