@@ -132,6 +132,32 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .caption{bottom:150px!important}
 @media(max-width:800px){.caption{bottom:150px!important}}
 .core{background:radial-gradient(ellipse at 50% 50%,#070a16c9 0%,#070a1680 52%,transparent 74%),radial-gradient(ellipse at 50% 45%,#ffffff12 0%,transparent 60%),linear-gradient(160deg,#ffffff14,#0b122a33 60%,#ffffff10)!important}
+
+/* RADIO-CHAT-MOTION: flight overlay (pointer-events none, aria-hidden) */
+.chatfx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.chatfx[hidden]{display:none}
+.flycard{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none;border-radius:18px;padding:12px 16px;max-width:min(360px,78vw);background:linear-gradient(150deg,#ffffff2e,#141a30f2 62%);border:1px solid #ffffff5c;box-shadow:0 24px 60px #040611cc,inset 0 1px 1px #ffffff70;backdrop-filter:blur(12px);color:#f4f6ff;font:600 15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;opacity:0;transform:translate3d(var(--x0),var(--y0),0) scale(1.18);transform-origin:0 0}
+.flycard b{display:block;font:800 10px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:5px}
+.flycard p{margin:0;overflow-wrap:anywhere}
+.messages li.arrive{animation:arriveGlow .85s ease-out 1}
+@keyframes arriveGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 62%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.chatdesk .badge-new{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--a);color:#14162a;font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.chatdesk .badge-new[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.flycard{display:none!important}.messages li.arrive{animation:none!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 45%,transparent)}}
+
+/* RADIO-IPAD-AIR: один визуальный центр, без огромного заголовка под кнопкой */
+.scene-copy h1{display:none!important}
+.stage{border:0!important;box-shadow:none!important}
+.core{border:1px dotted #ffffff5a!important;background:
+ radial-gradient(circle at 22% 28%,#ffffff7a 1.4px,transparent 2px),
+ radial-gradient(circle at 74% 22%,#ffffff66 1.2px,transparent 2px),
+ radial-gradient(circle at 82% 62%,#ffffff5c 1.3px,transparent 2px),
+ radial-gradient(circle at 34% 80%,#ffffff59 1.2px,transparent 2px),
+ radial-gradient(ellipse at 50% 50%,#070a16c4 0%,#070a1685 55%,transparent 76%),
+ linear-gradient(160deg,#ffffff10,#0b122a26 60%,#ffffff0c)!important;
+ box-shadow:0 0 0 1px #ffffff0d,inset 0 0 18px #ffffff14!important}
+.core:hover{transform:translate(-50%,-50%) scale(1.025)!important}
+@media(max-width:800px){.scene-copy{top:14%}}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -158,18 +184,20 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <button id="sound" class="subtle" type="button" aria-label="Отключить звук" title="Отключить звук">◖))</button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
-<header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span></header>
+<header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span><span class="badge-new" id="newBadge" hidden>Новое сообщение</span></header>
 <p class="subcopy">Слушайте и общайтесь на одном экране.</p>
 <ul id="messages" class="messages" role="log" aria-label="Сообщения тестового чата" aria-live="polite" tabindex="0"></ul>
 <form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="button" id="chatSend">Отправить</button></form>
 <div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
+<div class="actions"><button id="demoIncoming" class="pill" type="button">Показать эффект</button></div>
 </section>
 <section class="queuebox" id="queue" aria-label="Очередь эфира">
 <button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button>
 <div class="track-list" id="tracks" hidden></div>
 <div class="qfoot"><button id="request" class="linklike" type="button">Предложить трек</button><span aria-hidden="true">·</span><button id="credits" class="linklike" type="button">Авторы и лицензии</button></div>
 <p class="subcopy" id="local-suggestion" hidden></p></section>
-<div id="toast" class="toast" role="status" hidden></div><audio id="audio" preload="none"></audio>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="chatfx" id="chatfx" aria-hidden="true" hidden></div><audio id="audio" preload="none"></audio>
 </main></div>
 <dialog id="donate"><h3>Поддержать Радио Боря</h3><p>Это ссылка оригинальной станции на DonationAlerts. Демо не принимает платежи.</p><input id="donateUrl" aria-label="Ссылка на DonationAlerts" value="https://www.donationalerts.com/r/borik777" readonly><p id="donateStatus" role="status">Если копирование недоступно, выделите и скопируйте адрес вручную.</p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button><button id="copyDonate" class="pill" type="button">Скопировать ссылку</button></div></dialog>
 <dialog id="nick"><form id="nickform"><h3>Как к вам обращаться?</h3><p>Имя нужно только для сообщений в чате.</p><input id="name" aria-label="Ник" placeholder="Ваш ник" minlength="2" maxlength="24" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="button" id="nickSend">Войти в чат</button></div></form></dialog>
@@ -271,7 +299,7 @@ for(const [i,t] of tracks.entries()){
  b.onclick=()=>select(i);$("#tracks").append(b);
 }
 function appendMessage(n,t){const l=$("#messages"),li=document.createElement("li"),avatar=document.createElement("span"),block=document.createElement("div"),name=document.createElement("b"),copy=document.createElement("p");avatar.className="avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent=Array.from(n)[0]?.toUpperCase()||"•";name.textContent=n;copy.textContent=t;block.append(name,copy);li.append(avatar,block);l.append(li);while(l.children.length>50)l.firstElementChild.remove();}
-function send(s){appendMessage(chatName,s);$("#chatinput").value="";$("#messages").scrollTop=$("#messages").scrollHeight;$("#chatinput").focus();}
+function send(s){const __t=String(s==null?"":s).trim();if(!__t)return;if(window.__chatMotion&&window.__chatMotion.deliver){window.__chatMotion.deliver(chatName||"гость",__t,{scroll:true});}else{appendMessage(chatName,__t);$("#messages").scrollTop=$("#messages").scrollHeight;}$("#chatinput").value="";$("#chatinput").focus();}
 function submitChat(){const s=$("#chatinput").value.trim();if(!s)return;if(!chatName){deferred=s;$("#nick").showModal();return;}send(s);}
 function submitNick(){chatName=$("#name").value.trim();if(chatName.length<2)return;$("#nick").close();if(deferred){send(deferred);deferred="";}}
 $("#support").onclick=()=>$("#donate").showModal();
@@ -347,5 +375,153 @@ function tick(t){if(t-last>=27){last=t;draw(t);}requestAnimationFrame(tick);}
 updateUI();dimensions();setMood("future");requestAnimationFrame(tick);
 const mini=$("#mini"),stageEl=document.querySelector(".stage");
 addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("sticky-on",innerWidth<=800&&(scrollY+innerHeight)>stageEl.offsetHeight*0.8);},{passive:true});
+
+(function(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const overlay = document.getElementById("chatfx");
+  const badge = document.getElementById("newBadge");
+  const list = document.getElementById("messages");
+  const desk = document.getElementById("chat");
+  const card = document.getElementById("chat");
+  let busy = false, queued = null;
+
+  const CARD_MS = 500;      // появление из света
+  const FLY_MS  = 380;      // полёт в строку
+  const TOTAL_MS = 1000;
+
+  function chatVisible(){
+    const r = list.getBoundingClientRect();
+    const vh = innerHeight, vw = innerWidth;
+    const visible = r.top < vh - 40 && r.bottom > 40 && r.left < vw && r.right > 0;
+    return visible;
+  }
+
+  // «из света над волной»: точка старта — центр сцены/экрана чуть выше чата
+  function originPoint(){
+    const lr = list.getBoundingClientRect();
+    const isNarrow = innerWidth < 820;
+    if(isNarrow || !chatVisible()){
+      // рядом с видимым чатом, не за экраном
+      return { x: Math.max(16, Math.min(innerWidth-280, lr.left + 8)),
+               y: Math.max(90, lr.top - 76) };
+    }
+    const stage = document.querySelector(".stage") || document.body;
+    const sr = stage.getBoundingClientRect();
+    return { x: sr.left + sr.width*0.5 - 140, y: Math.max(80, sr.top + sr.height*0.22) };
+  }
+
+  function makeCard(name, text){
+    const el = document.createElement("div");
+    el.className = "flycard";
+    const b = document.createElement("b"); b.textContent = name;      // textContent only
+    const pEl = document.createElement("p"); pEl.textContent = text;
+    el.append(b, pEl);
+    return el;
+  }
+
+  // реальная строка — ровно один раз
+  function realRow(name, text){
+    const li = document.createElement("li");
+    const avatar = document.createElement("span");
+    avatar.className = "avatar"; avatar.setAttribute("aria-hidden","true");
+    avatar.textContent = Array.from(name)[0]?.toUpperCase() || "•";
+    const block = document.createElement("div");
+    const nb = document.createElement("b"); nb.textContent = name;
+    const pEl = document.createElement("p"); pEl.textContent = text;
+    block.append(nb, pEl);
+    li.append(avatar, block);
+    list.append(li);
+    while(list.children.length > 50) list.firstElementChild.remove();
+    return li;
+  }
+
+  function announce(text){
+    // скринридер объявляет ровно один раз через уже существующий aria-live log
+    // (строку добавляем только после завершения полёта)
+    return text;
+  }
+
+  function run(name, text, opts){
+    if(busy){ queued = { name, text, opts }; return; }   // два быстрых — в очередь
+    busy = true;
+    const li = null;
+    if(reduce.matches){
+      // сразу строка + спокойная подсветка, без перемещения
+      const row = realRow(name, text);
+      row.classList.add("arrive");
+      setTimeout(()=>row.classList.remove("arrive"), 900);
+      if(opts.scroll) list.scrollTop = list.scrollHeight;
+      busy = false; drain(); return;
+    }
+    const vis = chatVisible();
+    const target = (() => {
+      const lr = list.getBoundingClientRect();
+      // «зарезервированная строка»: там, где появится сообщение
+      return { x: lr.left + 10, y: Math.min(innerHeight - 70, lr.top + Math.min(140, lr.height*0.5)), w: Math.min(300, lr.width-24) };
+    })();
+
+    if(!vis){
+      // чат вне кадра: локальный бейдж + мягкая подсветка готовой строки, без полёта
+      badge.hidden = false;
+      const row = realRow(name, text);
+      row.classList.add("arrive");
+      setTimeout(()=>row.classList.remove("arrive"), 900);
+      setTimeout(()=>{ badge.hidden = true; }, 3200);
+      busy = false; drain(); return;
+    }
+
+    overlay.hidden = false;
+    const fly = makeCard(name, text);
+    overlay.append(fly);
+    const o = originPoint();
+    fly.style.setProperty("--x0", o.x+"px");
+    fly.style.setProperty("--y0", o.y+"px");
+    fly.style.opacity = "0";
+
+    // 1) из света: появление
+    requestAnimationFrame(()=>{
+      fly.style.transition = "opacity .38s ease, transform .38s cubic-bezier(.2,.8,.2,1)";
+      fly.style.opacity = "1";
+      fly.style.transform = "translate3d("+o.x+"px,"+o.y+"px,0) scale(1)";
+    });
+
+    // 2) через CARD_MS — сжатие и точный полёт в строку
+    setTimeout(()=>{
+      const s = Math.max(.34, Math.min(1, target.w / Math.max(120, fly.offsetWidth)));
+      fly.style.transition = "transform "+FLY_MS+"ms cubic-bezier(.55,0,.2,1), opacity "+FLY_MS+"ms ease";
+      fly.style.transform = "translate3d("+target.x+"px,"+target.y+"px,0) scale("+s+")";
+      fly.style.opacity = ".18";
+    }, CARD_MS);
+
+    // 3) по прилёту — реальная строка появляется один раз
+    setTimeout(()=>{
+      fly.remove();
+      overlay.hidden = true;
+      const row = realRow(name, text);
+      row.classList.add("arrive");
+      setTimeout(()=>row.classList.remove("arrive"), 900);
+      if(opts.scroll) list.scrollTop = list.scrollHeight;
+      busy = false; drain();
+    }, CARD_MS + FLY_MS);
+  }
+
+  function drain(){ if(queued){ const q = queued; queued = null; run(q.name, q.text, q.opts); } }
+
+  // публичный API: тот же эффект и для отправки пользователем, и для имитации входящего
+  window.__chatMotion = {
+    deliver(name, text, opts={}){ run(name, text, opts); }
+  };
+
+  // «Показать эффект» — имитация входящего, ничего не пишем на сервер
+  const demoBtn = document.getElementById("demoIncoming");
+  if(demoBtn) demoBtn.addEventListener("click", ()=>{
+    const n = "Радио", m = "Новый слушатель подключился к эфиру.";
+    run(n, m, { scroll:false, incoming:true });
+  });
+
+  // бейдж скрывается при прокрутке чата в кадр
+  addEventListener("scroll", ()=>{ if(badge && !badge.hidden && chatVisible()) badge.hidden = true; }, {passive:true});
+})();
+
 </script>
 </body></html>
