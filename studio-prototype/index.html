@@ -238,14 +238,37 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 .messages b{color:var(--nick, #d3fcfb)}
 .messages .avatar{background:var(--nick,#d3fcfb);color:#0b1020}
 @media(max-width:900px){
-  .stage.studio{grid-template-columns:1fr!important;
+  .stage.studio{display:grid!important;
+    grid-template-columns:calc(100% - 0px)!important;
     grid-template-areas:"nextup" "hero" "player" "chat" "queue"!important;
-    grid-template-rows:auto auto auto auto auto!important}
-  .studio .nextup{grid-area:nextup!important;margin-top:0!important}
-  .studio .feature{grid-area:hero!important}
-  .studio .hero-stack{grid-area:player!important}
-  .studio .chatwrap{grid-area:chat!important;max-height:none!important;margin-top:0!important}
-  .studio .queuebox{grid-area:queue!important}
+    grid-template-rows:auto auto auto auto auto!important;
+    grid-auto-columns:minmax(0,1fr)!important;
+    grid-auto-rows:auto!important;
+    grid-auto-flow:row!important}
+  .studio .nextup{grid-area:nextup!important;margin-top:0!important;grid-column:1!important;grid-row:auto!important}
+  .studio .feature{grid-area:hero!important;grid-column:1!important;grid-row:auto!important}
+  .studio .hero-stack{grid-area:player!important;grid-column:1!important;grid-row:auto!important}
+  .studio .chatwrap{grid-area:chat!important;grid-column:1!important;grid-row:auto!important;
+    max-height:none!important;margin-top:0!important;width:100%!important}
+  .studio .queuebox{grid-area:queue!important;grid-column:1!important;grid-row:auto!important;width:100%!important}
+  /* RADIO-COMBINED-QA: чат занимает всю ширину колонки */
+
+  /* RADIO-COMBINED-QA: чат на всю ширину (перебивает grid-area:side) */
+  html body .stage.studio .chatwrap,
+  html body #stage .chatwrap,
+  html body .studio .chatwrap{
+    grid-area:chat!important;grid-column:1!important;grid-row:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    display:block!important;height:auto!important;min-height:0!important;margin:0!important}
+  html body .stage.studio .chatwrap>#chat,
+  html body #stage .chatwrap>#chat,
+  html body .studio .chatwrap>#chat{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    position:static!important;inset:auto!important;display:flex!important;
+    flex-direction:column!important;height:auto!important}
+  html body .studio .chatwrap>#chat .messages{max-height:none!important;width:100%!important}
+
+
   .studio .chatwrap{max-height:none;min-height:52svh}
 }
 
