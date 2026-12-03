@@ -84,6 +84,54 @@ body[data-theme=retro] h1{font-weight:400}
 .glass-head b{font-weight:600}
 dialog h3{font-weight:500;letter-spacing:-.01em}
 .chapter-no small{font-weight:600}
+
+/* ---- Разгрузка плеера и очереди (radio polish) ---- */
+#transport{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));
+ display:grid;grid-template-columns:1fr;gap:2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;min-height:0}
+#transport .meta,#transport #next,#transport #sound{display:none}
+#transport.active{transform:translateX(-50%)}
+#transport input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+#transport input[type=range]::-webkit-slider-runnable-track{height:2px;background:#ffffff3d;border-radius:2px}
+#transport input[type=range]::-moz-range-track{height:2px;background:#ffffff3d;border-radius:2px}
+#transport input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--a);border:0;box-shadow:0 0 8px color-mix(in srgb,var(--a) 60%,transparent)}
+#transport input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--a)}
+#transport input[type=range]:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:6px}
+#timer{justify-self:end;font-size:11px;color:#9aa3b8;margin-top:-6px}
+#transport #mini{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20}
+#transport #mini.sticky-on{display:grid}
+.core{border:1px solid #ffffff5c;background:radial-gradient(ellipse at 32% 18%,#ffffff5c 0%,#e0f9fb3d 9%,transparent 46%),radial-gradient(ellipse at 62% 88%,color-mix(in srgb,var(--a) 55%,transparent) 0%,transparent 58%),radial-gradient(ellipse at 78% 24%,color-mix(in srgb,var(--c) 45%,transparent) 0%,transparent 48%),linear-gradient(150deg,#ffffff2e 1%,color-mix(in srgb,var(--b) 55%,transparent) 24%,#0b122a8f 56%,#e4faff26 94%);box-shadow:inset 3px 4px 12px #ffffff3d,inset -6px -8px 18px #050d2a45,0 0 26px color-mix(in srgb,var(--b) 22%,transparent);backdrop-filter:blur(2px)}
+.core:hover{transform:translate(-50%,-50%) scale(1.035)}
+.core svg{color:#0b1526;filter:none}
+.queuebox{margin:26px auto 0;max-width:1050px;padding:0 5px;background:none;border:0;box-shadow:none}
+.nextline{display:inline-block;background:none;border:0;padding:10px 2px;min-height:44px;color:#cfd6e6;font-size:15px;font-weight:400;letter-spacing:0;text-align:left;cursor:pointer}
+.nextline:hover{color:#fff}
+.nextline:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:6px}
+.nextline:disabled{color:#98a1b6;cursor:default}
+.qfoot{display:flex;gap:10px;align-items:center;justify-content:flex-start;margin-top:2px;font-size:12px;color:#8f98ad}
+.linklike{background:none;border:0;padding:8px 2px;min-height:32px;color:#a9b2c6;font-size:12px;cursor:pointer}
+.linklike:hover{color:#e7ebf6}
+@media(max-width:800px){#transport{bottom:12px;width:calc(100% - 24px)}.queuebox{margin-top:16px}.nextline{font-size:14px}}
+.stage.notched .core,.stage:not([data-phase="0"]) .core{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-50%,-50%)!important}
+.stage.notched .main-hint{opacity:0}
+
+/* разгрузка сцены: одна строка названия, без дублей метаданных */
+.caption small,.mode-label{display:none!important}
+.caption b{font-weight:400;letter-spacing:0}
+/* лёгкая кнопка: почти прозрачная, тонкая кромка, без плотной заливки и свечения */
+.core{border:1px solid #ffffff4a!important;background:radial-gradient(ellipse at 50% 45%,#ffffff14 0%,transparent 62%),linear-gradient(160deg,#ffffff1a,#0b122a3d 60%,#ffffff12)!important;box-shadow:inset 0 0 12px #ffffff1f,0 0 14px color-mix(in srgb,var(--b) 14%,transparent)!important;backdrop-filter:blur(6px)!important}
+.core svg{width:clamp(22px,3vw,34px)!important;opacity:.9}
+#transport{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 30px));display:grid;gap:0;padding:0;border:0;background:none;box-shadow:none;z-index:8}
+#transport #timer{position:absolute;right:2px;bottom:-14px;font-size:11px;color:#98a2b8}
+@media(max-width:800px){#transport{bottom:58px}}
+
+#transport{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;margin:-64px auto 20px!important;width:min(520px,calc(100% - 30px))!important;z-index:9}
+#transport.active{transform:none!important}
+@media(max-width:800px){#transport{margin:-52px auto 14px!important}}
+
+#tracks[hidden]{display:none!important}
+.caption{bottom:150px!important}
+@media(max-width:800px){.caption{bottom:150px!important}}
+.core{background:radial-gradient(ellipse at 50% 50%,#070a16c9 0%,#070a1680 52%,transparent 74%),radial-gradient(ellipse at 50% 45%,#ffffff12 0%,transparent 60%),linear-gradient(160deg,#ffffff14,#0b122a33 60%,#ffffff10)!important}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -116,7 +164,11 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="button" id="chatSend">Отправить</button></form>
 <div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
 </section>
-<section class="surface queuebox" id="queue" aria-labelledby="queue-title"><div class="qhead"><div><div class="panel-eyebrow">ТРИ ДЕМОТРЕКА</div><h2 id="queue-title">Очередь эфира</h2><p class="subcopy" id="upcoming">Далее: Clean Soul</p></div><div class="actions"><button id="request" class="pill" type="button">＋ Предложить трек</button><button id="credits" class="pill" type="button">Авторы и лицензии</button></div></div><div class="track-list" id="tracks"></div><p class="subcopy" id="local-suggestion" hidden></p></section>
+<section class="queuebox" id="queue" aria-label="Очередь эфира">
+<button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button>
+<div class="track-list" id="tracks" hidden></div>
+<div class="qfoot"><button id="request" class="linklike" type="button">Предложить трек</button><span aria-hidden="true">·</span><button id="credits" class="linklike" type="button">Авторы и лицензии</button></div>
+<p class="subcopy" id="local-suggestion" hidden></p></section>
 <div id="toast" class="toast" role="status" hidden></div><audio id="audio" preload="none"></audio>
 </main></div>
 <dialog id="donate"><h3>Поддержать Радио Боря</h3><p>Это ссылка оригинальной станции на DonationAlerts. Демо не принимает платежи.</p><input id="donateUrl" aria-label="Ссылка на DonationAlerts" value="https://www.donationalerts.com/r/borik777" readonly><p id="donateStatus" role="status">Если копирование недоступно, выделите и скопируйте адрес вручную.</p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button><button id="copyDonate" class="pill" type="button">Скопировать ссылку</button></div></dialog>
@@ -145,10 +197,10 @@ function notify(msg){const n=$("#toast");n.textContent=msg;n.hidden=false;clearT
 function updateUI(){
  const t=tracks[current];$("#introTitle").textContent=t.title;$("#introArtist").textContent=t.author+" · "+t.kind;
  $("#song").textContent=t.title;$("#artist").textContent=t.kind;
- $("#play").tabIndex=playing?-1:0;$("#play").innerHTML=playIcon;$("#mini").innerHTML=playing?pauseIcon:playIcon;
+ $("#play").tabIndex=0;$("#play").innerHTML=playing?pauseIcon:playIcon;$("#play").setAttribute("aria-label",playing?"Пауза":"Воспроизвести");$("#mini").innerHTML=playing?pauseIcon:playIcon;
  $("#mini").setAttribute("aria-label",playing?"Пауза":"Продолжить воспроизведение");
  $("#next").disabled=remaining===0;
- $("#upcoming").textContent=remaining>0?"Сейчас: "+t.title+" · Далее: "+tracks[(current+1)%tracks.length].title:"Сейчас: "+t.title+" · Конец демоочереди";
+ $("#upcoming").textContent=remaining>0?"Далее в эфире · "+tracks[(current+1)%tracks.length].title:"Далее в эфире · Очередь завершена";$("#upcoming").disabled=remaining===0;$("#upcoming").setAttribute("aria-label",remaining>0?"Включить следующий трек: "+tracks[(current+1)%tracks.length].title:"Очередь завершена");
  for(const [i,b] of $$("#tracks .track").entries())b.setAttribute("aria-pressed",String(i===current));
  updateClock();
 }
@@ -185,8 +237,8 @@ async function play(flash){
   ever=true;playing=true;$("#toast").hidden=true;
   if(flash&&!reduced.matches){
     burst=performance.now();stage.classList.add("flash");
-    setTimeout(()=>{if(id===token&&playing){stage.classList.remove("flash");stage.classList.add("notched");if(document.activeElement===trigger)$("#mini").focus({preventScroll:true});}},610);
-  }else {stage.classList.add("notched");if(document.activeElement===trigger)$("#mini").focus({preventScroll:true});}
+    setTimeout(()=>{if(id===token&&playing){stage.classList.remove("flash");stage.classList.add("notched");}},610);
+  }else {stage.classList.add("notched");}
   updateUI();
  }catch(e){
   if(id===token){
@@ -196,13 +248,12 @@ async function play(flash){
  }finally{
   clearTimeout(deadline);
   if(id===token)busy=false;
-  trigger.setAttribute("aria-label","Воспроизвести");
  }
 }
 $("#play").onclick=()=>play(true);$("#mini").onclick=()=>play(false);
 player.onpause=()=>{playing=false;resetCore();updateUI();};
 function nextTrack(force=false){if(remaining===0)return;remaining--;select((current+1)%tracks.length,force,true);}
-$("#next").onclick=()=>nextTrack();
+$("#next").onclick=()=>nextTrack();$("#upcoming").onclick=()=>nextTrack();
 player.onended=()=>{if(remaining){nextTrack(true);return;}playing=false;resetCore();updateUI();notify("Демоочередь завершилась. Выберите любой трек, чтобы продолжить.");};
 player.ontimeupdate=updateClock;player.onloadedmetadata=updateClock;player.onerror=()=>{if(ever)notify("Не удалось загрузить аудио.");};
 player.volume=.72;player.src=source(tracks[current]);
@@ -294,5 +345,7 @@ function draw(now){
 function tick(t){if(t-last>=27){last=t;draw(t);}requestAnimationFrame(tick);}
 {const log=$("#messages");log.setAttribute("aria-live","off"); for(const [name,message] of safeMessages)appendMessage(name,message);log.setAttribute("aria-live","polite");}
 updateUI();dimensions();setMood("future");requestAnimationFrame(tick);
+const mini=$("#mini"),stageEl=document.querySelector(".stage");
+addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("sticky-on",innerWidth<=800&&(scrollY+innerHeight)>stageEl.offsetHeight*0.8);},{passive:true});
 </script>
 </body></html>
