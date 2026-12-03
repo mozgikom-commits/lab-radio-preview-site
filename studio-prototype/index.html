@@ -295,6 +295,30 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
     font-size:10px!important;letter-spacing:.12em!important;border-radius:11px!important}
   .studio .nextup b{font-size:12px!important}
 }
+
+/* RADIO-ACCEPT: видимая иконка плейлиста в hero-stack (transport скрыт) */
+.studio .plbtn-inline{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;
+  background:#ffffff0a;color:#dfe5f4;display:grid;place-items:center;cursor:pointer;
+  transition:transform .18s,border-color .18s;flex:none}
+.studio .plbtn-inline:hover{transform:scale(1.06);border-color:#ffffff66}
+.studio .plbtn-inline:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+.studio .plbtn-inline svg{width:16px;height:16px}
+.studio .plbtn-inline[aria-expanded="true"]{color:var(--a);border-color:var(--a)}
+/* панель плейлиста доступна из hero-stack */
+.studio .playlist{grid-area:auto;margin:6px 0 0;border-radius:12px;padding:6px 8px;
+  background:#0c1024;border:1px solid #ffffff1f;max-height:180px;overflow:auto}
+.studio .playlist[hidden]{display:none}
+/* RADIO-ACCEPT: старая строка #upcoming скрыта из UI (код сохранён) */
+.studio #upcoming{display:none!important}
+
+/* RADIO-ACCEPT: на мобильном иконка плейлиста остаётся в первом экране */
+@media(max-width:900px){
+  .studio .feature{height:clamp(300px,44svh,400px)!important}
+  .studio .hero-stack{gap:8px;padding-bottom:4px}
+  .studio .bigplay{width:56px;height:56px}
+  .studio .volline{gap:7px}
+  .studio .plbtn-inline{width:32px;height:32px}
+}
 </style></head>
 <body data-theme="future">
 <div class="shell" id="start">
@@ -314,13 +338,14 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <div class="caption"><b id="introTitle">Brain Dance</b><small id="introArtist"></small></div>
 <div class="mode-label"><div class="eyebrow" id="modeName">Future</div><small id="modeCopy">Свет, глубина и ритм</small></div>
 </section>
-<div class="hero-stack"><div class="progressline" aria-hidden="true"><i id="progressFill"></i></div><button class="bigplay" id="bigplay" type="button" aria-label="Воспроизвести"></button><div class="volline"><span aria-hidden="true">VOL</span><input id="volline" type="range" min="0" max="100" value="72" aria-label="Громкость"/></div></div>
+<div class="hero-stack"><div class="progressline" aria-hidden="true"><i id="progressFill"></i></div><button class="bigplay" id="bigplay" type="button" aria-label="Воспроизвести"></button><div class="volline"><span aria-hidden="true">VOL</span><input id="volline" type="range" min="0" max="100" value="72" aria-label="Громкость"/><button id="playlistBtnInline" class="plbtn-inline" type="button" aria-label="Плейлист" aria-expanded="false" aria-controls="playlist" title="Плейлист"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7"/><circle cx="18.5" cy="16.5" r="2.5"/><path d="M21 16.5V8l-2.5.8"/></svg></button></div></div>
 <div class="transport active" id="transport" role="group" aria-label="Плеер">
 <button id="mini" class="round" type="button" aria-label="Воспроизвести"></button><div class="meta"><b id="song"></b><small id="artist"></small></div>
 <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в треке"/><span id="timer" class="timer">0:00</span>
 <button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.8v14.4L16 12zM17.5 5h2.5v14h-2.5z"/></svg></button>
 <button id="playlistBtn" class="subtle iconbtn" type="button" aria-label="Плейлист" aria-expanded="false" aria-controls="playlist" title="Плейлист"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7"/><circle cx="18" cy="16" r="2.4"/><path d="M20.4 16V8.5l-2.4.7"/></svg></button><button id="sound" class="subtle iconbtn" type="button" aria-label="Отключить звук" title="Отключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
 </div>
+<div class="playlist" id="playlist" hidden><div class="track-list" id="tracks"></div></div>
 <div class="nextup" id="nextup"><span data-i18n="nextUp">Далее в эфире</span> <b id="nextTrack">—</b></div>
 <div class="chatwrap">
 <section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
@@ -335,7 +360,6 @@ dialog h3{font-weight:500;letter-spacing:-.01em}
 <section class="queuebox" id="queue" aria-label="Очередь эфира">
 <button class="nextline" id="upcoming" type="button" aria-label="Следующий трек"></button>
 
-<div class="playlist" id="playlist" hidden><div class="track-list" id="tracks"></div></div>
 <div class="qfoot"><button id="request" class="linklike" type="button">Предложить трек</button><span aria-hidden="true">·</span><button id="credits" class="linklike" type="button">Авторы и лицензии</button></div>
 <p class="subcopy" id="local-suggestion" hidden></p></section>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -791,10 +815,12 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
     // блокируется, показываем явную копируемую ссылку как подсказку —
     // без preventDefault и без расширения разрешений.
     tg.addEventListener("click", ()=>{
-      const here=location.href;
+      // Признак блокировки: вкладка осталась на той же странице.
+      // Проверяем по href+hash, не по document.hasFocus() — в headless/iframe
+      // фокус всегда false и это давало ложные срабатывания.
+      const here=location.href.split("#")[0];
       setTimeout(()=>{
-        // вкладка осталась на месте => новое окно заблокировано sandbox'ом
-        if(location.href===here) showTgFallback();
+        if(location.href.split("#")[0]===here) showTgFallback();
       }, 700);
     });
   }
@@ -832,6 +858,30 @@ addEventListener("scroll",()=>{if(!mini||!stageEl)return;mini.classList.toggle("
   });
   $("#appClose").addEventListener("click",()=>{ panel.hidden=true; btn.setAttribute("aria-expanded","false"); btn.focus(); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!panel.hidden){ panel.hidden=true; btn.setAttribute("aria-expanded","false"); btn.focus(); }});
+})();
+
+
+/* ============ RADIO-ACCEPT: кнопка плейлиста в hero-stack ============ */
+(function(){
+  const inline=document.getElementById("playlistBtnInline");
+  const orig=document.getElementById("playlistBtn");
+  const panel=document.getElementById("playlist");
+  if(!inline||!panel) return;
+  function sync(){ inline.setAttribute("aria-expanded", panel.hidden?"false":"true"); }
+  inline.addEventListener("click", ()=>{
+    const open=panel.hidden;
+    panel.hidden=!open;
+    sync();
+    // синхронизируем скрытую исходную кнопку, чтобы её код не ломался
+    if(orig) orig.setAttribute("aria-expanded", open?"true":"false");
+  });
+  // клавиатура: Enter/Space работают нативно (button), Escape закрывает
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape" && !panel.hidden){ panel.hidden=true; sync(); inline.focus(); }
+  });
+  // синхронизация, если состояние меняет исходная кнопка
+  if(orig) new MutationObserver(sync).observe(orig,{attributes:true,attributeFilter:["aria-expanded"]});
+  sync();
 })();
 
 </script>
