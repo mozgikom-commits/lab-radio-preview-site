@@ -3,36 +3,104 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070811">
-<title>Radio Borya — жидкий эфир</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Radio Borya — плеер и чат эфира</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:#506265 #070811}body{margin:0;background:#070811;color:#f4f6ff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;--a:#c7ff38;--b:#4880ff;--c:#59f4f7;--d:#111632;--panel:#0a0e20;overflow-x:hidden}body[data-theme=classic]{--a:#ff4e98;--b:#d93679;--c:#ffb1e8;--d:#382340;--panel:#201027}body[data-theme=retro]{--a:#ffba39;--b:#98285b;--c:#ffdbc2;--d:#39202d;--panel:#29121e}button,input,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:5px}a{color:inherit}button:disabled{opacity:.55}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.scene-flow{height:300svh;position:relative}.anchor{position:absolute;left:0;top:calc(var(--page)*100svh);height:1px}.stage{position:sticky;top:0;height:100svh;min-height:510px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 53% 52%,var(--d),#090b1c 47%,#080913 72%,#06070f);transition:background .55s linear}.stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 49% 52%,transparent 35%,#0607128a 77%,#05060c 100%),linear-gradient(180deg,#05061218 0%,transparent 72%,#070811b3 100%)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;position:absolute;top:0;left:0;right:0;padding:26px clamp(16px,4vw,60px);z-index:5}.brand,.eyebrow,.readout,.chapter,.stamp{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}.brand svg{width:26px;color:var(--a)}.brand small{color:#a7adbf;font-size:9px;white-space:nowrap;margin-left:4px}.switch{display:flex;align-items:center;gap:1px;border-radius:999px;border:1px solid #ffffff3b;background:linear-gradient(180deg,#ffffff22,#0d1127a3 42%,#0b102aba);box-shadow:inset 0 1px 1px #ffffff30,0 8px 26px #0006;padding:3px}.switch button{border:0;background:none;border-radius:999px;min-height:37px;padding:0 12px;color:#c2c9e0;font-size:10px;font-weight:800;letter-spacing:.07em}.switch button[aria-pressed=true]{color:#11141a;background:linear-gradient(180deg,#fff,var(--a) 55%);box-shadow:0 0 25px color-mix(in srgb,var(--a) 43%,transparent),inset 0 1px 1px white}.scene-copy{position:absolute;z-index:1;top:16%;left:clamp(20px,7vw,107px);pointer-events:none;width:75%;transition:opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1)}.eyebrow{display:flex;gap:12px;align-items:center;color:#e0e5f6}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a)}h1{font-size:clamp(70px,13vw,205px);line-height:.75;letter-spacing:-.09em;margin:19px 0 0;font-weight:950;text-transform:uppercase}h1 span{display:block;-webkit-text-stroke:1px #ced8fb8e;color:transparent;font-weight:760}body[data-theme=retro] h1{font-family:Georgia,serif;font-weight:700;letter-spacing:-.082em}body[data-theme=classic] h1{letter-spacing:-.105em}.chapter-no{position:absolute;right:5.5%;top:29%;font-size:clamp(36px,7vw,90px);line-height:1;font-weight:200;color:#ccd4f667;letter-spacing:-.1em;transition:opacity .4s}.chapter-no small{display:block;font:800 9px/2 system-ui;letter-spacing:.21em;color:#d0d5ed}.core{position:absolute;z-index:3;top:50%;left:50%;width:clamp(138px,20vw,270px);aspect-ratio:1.55;transform:translate(-50%,-50%);border:1px solid #f3fbff96;border-radius:52% 62% 55% 61% / 82% 88% 73% 80%;background:radial-gradient(ellipse at 30% 16%,#fff 0%,#e0f9fbe0 8%,transparent 44%),radial-gradient(ellipse at 57% 91%,var(--a) 0%,transparent 55%),radial-gradient(ellipse at 81% 26%,var(--c) 0%,transparent 43%),linear-gradient(148deg,#f7fbff 1%,var(--b) 22%,#091327 51%,var(--c) 76%,#e4faff 93%);box-shadow:inset 9px 10px 24px #fff9,inset -12px -14px 28px #060e327b,0 1px 8px #fff9,0 0 75px color-mix(in srgb,var(--b) 45%,transparent),0 25px 100px #020415;transition:transform .65s cubic-bezier(.22,.91,.3,1),opacity .45s;touch-action:manipulation;user-select:none;isolation:isolate}.core:after{position:absolute;content:"";inset:9% 8% 52% 9%;border-radius:76%;background:linear-gradient(179deg,#ffffff9c,#e2f9ff12);filter:blur(4px);pointer-events:none}.core:hover{transform:translate(-50%,-50%) scale(1.055)}.core svg{width:clamp(29px,4vw,48px);height:auto;color:#091221;filter:drop-shadow(0 1px 2px #fff9);position:relative;z-index:2}.main-hint{position:absolute;z-index:2;top:calc(50% + clamp(63px,9vw,108px));left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.29em;white-space:nowrap;text-shadow:0 1px 8px #000;transition:opacity .4s}.mode-label{position:absolute;bottom:15%;right:5.5%;max-width:170px;color:#d2d7e9;transition:opacity .3s}.mode-label .eyebrow{color:var(--a)}.caption{position:absolute;z-index:4;bottom:9.5%;left:clamp(20px,7vw,107px);color:#e2e8ff;transition:opacity .4s,transform .55s}.caption b{font-size:clamp(16px,2.1vw,25px);display:block;letter-spacing:-.04em}.caption small{color:#a7adbf}.transport{position:absolute;bottom:20px;left:50%;transform:translate(-50%,22px);display:flex;align-items:center;gap:10px;border-radius:999px;border:1px solid #ffffff4b;padding:5px 13px 5px 5px;width:min(460px,calc(100% - 34px));min-height:52px;color:#fff;background:linear-gradient(180deg,#ffffff2b,#0d1426e6 45%,#111525);backdrop-filter:blur(20px);box-shadow:inset 0 1px 1px #ffffff4f,0 12px 30px #0009;opacity:0;visibility:hidden;transition:opacity .35s,transform .45s,visibility .45s;z-index:9}.transport.active{opacity:1;visibility:visible;transform:translate(-50%,0)}.transport .round,.mini{border:none;border-radius:999px;background:linear-gradient(180deg,#fff,var(--a) 67%);color:#111720;min-width:42px;width:42px;height:42px;display:grid;place-items:center;box-shadow:inset 0 1px 1px #fff,0 0 12px color-mix(in srgb,var(--a) 43%,transparent)}.round svg,.mini svg{width:15px;height:15px}.meta{min-width:0;display:grid;flex:0 1 124px}.meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.meta small{color:#b7bfd2;font-size:9px}.seek{flex:1;min-width:30px;accent-color:var(--a)}.timer{font-size:9px;white-space:nowrap;color:#c1cada;font-variant-numeric:tabular-nums}.subtle{background:none;border:0;border-radius:999px;padding:7px;color:#e3e7f6;display:grid;place-items:center}.subtle svg{width:18px;height:18px}.chapters{position:absolute;right:clamp(13px,3vw,48px);bottom:24px;display:flex;gap:6px;z-index:11}.chapters button,.pill{min-height:41px;border-radius:999px;padding:0 12px;border:1px solid #ffffff42;letter-spacing:.04em;font-size:11px;font-weight:750;background:linear-gradient(180deg,#ffffff21,#131a2d9c 48%,#151c2d);box-shadow:inset 0 1px 1px #ffffff26;color:#f0f3ff}.chapters button[aria-current=true]{border-color:var(--a);color:var(--a)}.stage:not([data-phase="0"]) .scene-copy,.stage:not([data-phase="0"]) .chapter-no,.stage:not([data-phase="0"]) .main-hint,.stage.notched .main-hint,.stage:not([data-phase="0"]) .caption,.stage:not([data-phase="0"]) .mode-label{opacity:0;transform:translateY(-28px)}.stage.notched .core,.stage:not([data-phase="0"]) .core{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.23);visibility:hidden}.scene-panel{position:absolute;inset:80px clamp(17px,8vw,130px) 118px;z-index:5;opacity:0;transform:translate(24px,45px) scale(.93);visibility:hidden;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.18,.8,.22,1),visibility .6s;display:grid;align-content:center}.stage[data-phase="1"] .tracks,.stage[data-phase="2"] .chatpanel{visibility:visible;opacity:1;transform:none;pointer-events:auto}.panel-eyebrow{color:var(--a);font-size:10px;font-weight:850;letter-spacing:.24em;text-transform:uppercase}.scene-panel h2{margin:5px 0 14px;font-size:clamp(42px,8vw,112px);font-weight:920;line-height:.9;letter-spacing:-.085em}.scene-panel p.lead{margin:0 0 18px;font-size:clamp(13px,1.3vw,17px);color:#c3cae0}.tracks{max-width:1050px;margin:auto}.track-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:100%}.track{display:flex;flex-direction:column;text-align:left;overflow:hidden;position:relative;min-width:0;min-height:145px;border-radius:26px;border:1px solid #ffffff45;padding:15px;background:linear-gradient(155deg,#ffffff23,#0c1028ba 53%,#12172cbf);box-shadow:inset 0 1px 1px #ffffff55,0 16px 42px #05061398;backdrop-filter:blur(15px);transition:transform .25s,border .25s}.track:hover{transform:translateY(-6px)}.track[aria-pressed=true]{border-color:var(--a)}.track .art{position:absolute;right:-20%;top:-43%;width:91%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 31%,#fff 0%,var(--glow) 12%,#253264 40%,#070914 48%,var(--glow) 67%,#060714 81%);opacity:.69;mask-image:linear-gradient(180deg,#000 36%,#0007 84%,transparent);pointer-events:none}.track:first-child{--glow:#ff459a}.track:nth-child(2){--glow:#ffb832}.track:nth-child(3){--glow:#84f7ff}.track>*:not(.art){z-index:1;position:relative}.track .stamp{color:#d2d9e8;margin-bottom:auto}.track b{margin-top:22px;font-size:clamp(16px,2.5vw,29px);letter-spacing:-.045em;line-height:1.05}.track small{color:#cbd2e2;margin-top:6px;font-size:11px}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.chatpanel{width:min(640px,calc(100% - 34px));inset:82px max(17px,7vw) 118px auto}.glass{border:1px solid #ffffff49;border-radius:30px;padding:clamp(12px,2.8vw,24px);background:linear-gradient(155deg,#ffffff20,var(--panel) 40%);box-shadow:inset 0 1px 1px #ffffff60,0 24px 80px #060714ac;max-height:46svh;overflow:auto;backdrop-filter:blur(16px)}.glass-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.glass-head b{font-size:15px}.glass-head span{color:var(--a);font-size:10px}.messages{list-style:none;padding:0;margin:13px 0;display:grid;gap:9px}.messages li{border-radius:15px;background:#ffffff0b;padding:8px 10px;display:flex;gap:10px;align-items:baseline;color:#e6e9f5;font-size:12px;overflow-wrap:anywhere}.messages b{color:#d3fcfb;font-size:10px;flex-shrink:0}.messages li small{margin-left:auto;color:#acbdd2}.send{display:flex;gap:7px}.send input,dialog input{width:100%;min-width:0;border:1px solid #ffffff42;border-radius:17px;background:#070a16b3;color:#fff;padding:9px 12px;font-size:13px}.send .pill{white-space:nowrap}.note{font-size:10px;color:#a5afc6;margin-top:10px}dialog{border:1px solid #ffffff60;background:linear-gradient(176deg,#282e48,#111628);color:#fff;padding:22px;border-radius:26px;width:min(410px,calc(100% - 36px));box-shadow:inset 0 1px #ffffff80,0 32px 80px #0009}dialog::backdrop{background:#050811bb;backdrop-filter:blur(5px)}dialog h3{margin:0 0 10px;font-size:23px;letter-spacing:-.04em}dialog form{display:grid;gap:12px}dialog p{margin:0;color:#bdc6e0;font-size:12px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}.toast{position:absolute;z-index:12;top:80px;left:50%;transform:translateX(-50%);max-width:calc(100% - 30px);border:1px solid #ffffff51;border-radius:16px;background:#171c32;padding:10px 14px;font-size:12px;box-shadow:0 8px 40px #0009}.toast[hidden]{display:none}.stage.flash .core{animation:shatter .67s both}.stage.flash .main-hint{opacity:0}@keyframes shatter{0%{visibility:visible;opacity:1;transform:translate(-50%,-50%) scale(1)}23%{opacity:1;transform:translate(-50%,-50%) scale(1.19,.88);filter:brightness(1.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(.38);visibility:hidden}}
 @media(max-width:800px){.top{padding:16px}.brand small{display:none}.switch button{padding:0 8px;min-height:34px}.scene-copy{top:19%;left:19px;width:95%}h1{font-size:clamp(66px,16vw,115px)}.chapter-no{display:none}.mode-label{font-size:11px;right:16px;max-width:110px;bottom:16%}.caption{left:18px;bottom:16%;max-width:57%}.chapters{right:50%;transform:translateX(50%);bottom:13px;white-space:nowrap}.transport{bottom:59px;min-height:48px}.scene-panel{inset:68px 17px 120px}.chatpanel{width:auto}.scene-panel h2{font-size:clamp(38px,11vw,65px)}.scene-panel p.lead{font-size:12px;margin-bottom:12px}.track-list{grid-template-columns:1fr;gap:7px}.track{min-height:65px;padding:9px 13px 8px;border-radius:17px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 6px}.track .stamp{grid-column:2;grid-row:1 / 3;align-self:center;margin:0;font-size:9px}.track b{grid-column:1;grid-row:1;margin:0;font-size:16px}.track small{grid-column:1;grid-row:2;margin:0;font-size:10px}.track .art{width:100px;right:-10px;top:-35px}.track:hover{transform:none}.glass{max-height:55svh}}@media(max-height:640px){.scene-copy{top:14%}.core{top:54%}.main-hint{top:calc(54% + 66px)}.caption,.mode-label{bottom:18%}.stage{min-height:470px}.scene-panel{top:58px}.glass{max-height:39svh}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 button{touch-action:manipulation}.core svg,.core svg *{pointer-events:none}
+
+/* Listen and chat together. Keeps the themed artwork, not the scroll traps. */
+:root{color-scheme:dark;scroll-padding-top:82px}
+body{background:#080b14}
+.shell{max-width:1516px;margin:auto;padding:0 clamp(14px,3vw,48px) 25px}
+.shell .top{position:relative;padding:16px 0;min-height:72px;flex-wrap:wrap}
+.shell .brand{gap:9px}.shell .brand small{display:inline}
+.shell .switch{flex-shrink:0}
+.stage.studio{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,1fr);grid-template-areas:"hero chat" "controls chat" "queue queue";gap:14px;position:relative;top:auto;height:auto;min-height:0;overflow:visible;background:none;isolation:auto}
+.stage.studio:after{display:none}
+.feature{grid-area:hero;height:clamp(390px,52vh,565px);position:relative;overflow:hidden;isolation:isolate;border-radius:32px;border:1px solid #ffffff24;background:radial-gradient(ellipse at 53% 54%,color-mix(in srgb,var(--b) 30%,#0b1120),#0b0d1b 65%,#0a0c15)}
+.feature:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#07091140,transparent 58%,#070911b5)}
+.feature .scene-copy{top:12%;left:5%;width:92%}.feature h1{font-size:clamp(55px,8vw,123px);line-height:.81}
+.feature .core{top:57%;width:clamp(145px,15vw,226px)}
+.feature .main-hint{top:calc(57% + clamp(56px,6.6vw,89px));left:50%}
+.feature .caption{left:5%;bottom:22px;max-width:60%}.feature .mode-label{right:5%;bottom:22px;text-align:right}
+.studio .transport,.studio .transport.active{grid-area:controls;position:relative;inset:auto;transform:none;width:100%;min-height:60px;border-radius:19px;visibility:visible;opacity:1;align-self:start;padding:7px;gap:8px;background:#111729}
+.studio .transport .meta{flex:1;min-width:0}.studio .transport .meta b,.studio .transport .meta small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.studio .transport .seek{min-width:25px;width:clamp(34px,10vw,128px);flex:none}.studio .transport .timer{font-size:11px;font-variant-numeric:tabular-nums}
+.studio .transport .volume{width:53px;accent-color:var(--a);margin:0 6px 0 0}.studio .transport button{touch-action:manipulation}.studio .transport .subtle{min-width:34px;min-height:42px}
+.studio .transport .next{font-size:19px}.studio .transport .subtle:disabled{opacity:.42;cursor:default}
+.surface{background:#111625;border:1px solid #ffffff2c;border-radius:25px;padding:clamp(14px,2.1vw,25px);min-width:0;color:#f2f4ff}
+.surface h2{margin:0;font-size:clamp(24px,2.4vw,36px);line-height:1.04;letter-spacing:-.05em}
+.surface .panel-eyebrow{margin-bottom:7px}.subcopy{color:#c3cae0;margin:7px 0 0;font-size:13px}
+.chatdesk{grid-area:chat;display:flex;flex-direction:column;min-height:0;min-width:0;scroll-margin-top:12px}
+.chatdesk header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.room-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a);white-space:nowrap;border:1px solid color-mix(in srgb,var(--a) 36%,transparent);border-radius:100px;padding:7px 9px}
+.chatdesk .messages{display:block;flex:1 1 270px;min-height:200px;max-height:370px;overflow:auto;overscroll-behavior:contain;padding:2px 6px 2px 0;margin:13px 0;scrollbar-color:#58647c transparent}
+.chatdesk .messages li{font-size:15px;line-height:1.45;display:grid;grid-template-columns:33px minmax(0,1fr);gap:8px 10px;padding:9px;margin:0 0 6px;background:#1a2033}
+.chatdesk .messages li .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 18%,#252b43);color:#fff;font-size:13px;font-weight:800}
+.chatdesk .messages li b{font-size:13px;letter-spacing:.01em}.chatdesk .messages li p{margin:2px 0 0}
+.chatdesk .send input{font-size:16px;min-height:45px;padding:9px 13px}.chatdesk .send .pill{min-height:45px;background:var(--a);color:#151526;border:0;font-size:12px}
+.chatdesk .note{font-size:12px;color:#c3cae0;margin-top:8px}
+.queuebox{grid-area:queue}.qhead{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qhead .actions{display:flex;flex-wrap:wrap;gap:6px;margin:0}.qhead .pill{min-height:42px}
+.queuebox .track{min-height:91px}.queuebox .track b{margin-top:7px;font-size:clamp(18px,2.1vw,27px)}
+.queuebox .track .stamp{font-size:11px;letter-spacing:.025em}
+.quicklinks{position:absolute;left:5%;top:20px;z-index:5;display:none}
+.support{display:inline-flex;align-items:center;text-align:center;text-decoration:none;min-height:42px;padding:6px 14px;border:1px solid #ffffff43;border-radius:999px;color:#fff;background:#141a2b;font-size:13px;font-weight:750}
+.shell .brand{margin-right:auto}.shell .brand small{white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible{outline-offset:3px}
+@media(max-width:900px){.studio .transport .volume{width:38px;margin-right:3px}.studio .transport .seek{width:56px}.shell .brand small{display:none}}
+@media(max-width:760px){
+ .shell .top{min-height:0;padding:12px 0;gap:8px}.shell .switch button{min-height:38px}.shell .support{padding:4px 10px;font-size:11px;min-height:38px}
+ .stage.studio{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "controls" "chat" "queue";gap:10px}
+ .feature{height:clamp(330px,51svh,440px);border-radius:25px}
+ .feature .scene-copy{top:12%}.feature h1{font-size:clamp(49px,14vw,90px)}
+ .feature .core{top:58%}.feature .main-hint{top:calc(58% + 55px)}.feature .caption,.feature .mode-label{bottom:15px}
+ .quicklinks{display:inline-flex;left:auto;right:13px;top:14px;font-size:14px;min-height:44px;align-items:center;padding:0 14px;background:#101b30;border-color:#bccee16b;text-decoration:none}
+ .studio .transport,.studio .transport.active{position:sticky;top:3px;z-index:11;min-height:58px}.studio .transport .seek{width:clamp(32px,15vw,92px)}
+ .chatdesk{scroll-margin-top:4px}.chatdesk .messages{flex:auto;min-height:180px;height:235px;max-height:42svh}
+ .queuebox .track{min-height:67px}.queuebox .track b{margin:0}.queuebox .track .stamp{font-size:10px}
+}
+@media(max-width:365px){.studio .transport .volume{width:30px}.studio .transport .timer{display:none}.feature .caption small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body data-theme="future">
-<div class="scene-flow">
-<div id="anchor0" class="anchor" style="--page:0"></div><div id="anchor1" class="anchor" style="--page:1"></div><div id="anchor2" class="anchor" style="--page:2"></div>
-<main id="stage" class="stage" data-phase="0" aria-label="Radio Borya">
-<canvas id="water" aria-hidden="true"></canvas>
+<div class="shell" id="start">
 <header class="top">
-<a class="brand" href="#anchor0" aria-label="Radio Borya, на первый экран"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 13h4l3-7 4 13 4-16 3 12 3-4h3"/></svg> Radio Borya <small>• Концепт 03</small></a>
+<a class="brand" href="#start" aria-label="Radio Borya, на первый экран"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 13h4l3-7 4 13 4-16 3 12 3-4h3"/></svg> Radio Borya <small>• ДЕМО</small></a>
 <div class="switch" role="group" aria-label="Оформление эфира">
-<button data-theme="classic" aria-pressed="false">Classic</button><button data-theme="retro" aria-pressed="false">Retro</button><button data-theme="future" aria-pressed="true">Future</button>
-</div></header>
-<div class="scene-copy"><div class="eyebrow">Интерактивное радио</div><h1>Radio<span>Borya</span></h1></div>
-<div class="chapter-no" aria-hidden="true">01<small>Откройте эфир</small></div>
+<button type="button" data-theme="classic" aria-pressed="false">Classic</button><button type="button" data-theme="retro" aria-pressed="false">Retro</button><button type="button" data-theme="future" aria-pressed="true">Future</button>
+</div>
+<button class="support" type="button" id="support">♡ Донат</button>
+</header>
+<main id="stage" class="stage studio" data-phase="0" aria-label="Radio Borya">
+<section class="feature" aria-labelledby="radio-title">
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="scene-copy"><div class="eyebrow">Интерактивное радио</div><h1 id="radio-title">Radio<span>Borya</span></h1></div>
+<a href="#chat" class="pill quicklinks">Чат ↓</a>
 <button id="play" class="core" type="button" aria-label="Включить музыку"></button><label class="main-hint" for="play">НАЖМИТЕ PLAY</label>
-<div class="caption"><b id="introTitle">Brain Dance</b><small id="introArtist">Kevin MacLeod · электроника</small></div>
+<div class="caption"><b id="introTitle">Brain Dance</b><small id="introArtist"></small></div>
 <div class="mode-label"><div class="eyebrow" id="modeName">Future</div><small id="modeCopy">Свет, глубина и ритм</small></div>
-<section class="scene-panel tracks" aria-label="Треки" inert><div class="panel-eyebrow">02 / Программа</div><h2>В эфире.</h2><p class="lead">Три композиции. Звучание меняет пространство.</p><div class="track-list" id="tracks"></div><div class="actions"><button id="request" class="pill" type="button">＋ Предложить трек</button><button id="credits" class="pill" type="button">Авторы и лицензии</button></div></section>
-<section class="scene-panel chatpanel" aria-label="Чат" inert><div class="panel-eyebrow">03 / В эфире вместе</div><h2>Чат эфира.</h2><p class="lead">Для прослушивания вход не нужен.</p><div class="glass"><div class="glass-head"><b>Разговор после трека</b><span>Тестовая комната</span></div><ul id="messages" class="messages"></ul><form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="submit">Отправить</button></form><div class="note">Здесь только демо: сообщения не отправляются на сервер.</div></div></section>
-<nav class="chapters" aria-label="Разделы"><button type="button" data-go="0" aria-current="true">01 Эфир</button><button type="button" data-go="1" aria-current="false">02 Треки</button><button type="button" data-go="2" aria-current="false">03 Чат</button></nav>
-<div class="transport" id="transport" aria-label="Мини-плеер"><button id="mini" class="round" type="button" aria-label="Пауза"></button><div class="meta"><b id="song"></b><small id="artist"></small></div><input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в треке"/><span id="timer" class="timer">0:00</span><button id="sound" class="subtle" type="button" aria-label="Отключить звук">◖))</button></div>
-<div id="toast" class="toast" role="status" hidden></div>
-<audio id="audio" preload="none"></audio>
+</section>
+<div class="transport active" id="transport" role="group" aria-label="Плеер">
+<button id="mini" class="round" type="button" aria-label="Воспроизвести"></button><div class="meta"><b id="song"></b><small id="artist"></small></div>
+<input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в треке"/><span id="timer" class="timer">0:00</span>
+<button id="next" class="subtle next" type="button" aria-label="Следующий трек" title="Следующий трек">⏭</button>
+<button id="sound" class="subtle" type="button" aria-label="Отключить звук" title="Отключить звук">◖))</button><input id="volume" class="volume" type="range" min="0" max="100" value="72" aria-label="Громкость"/>
+</div>
+<section class="surface chatdesk" id="chat" aria-labelledby="chat-title" tabindex="-1">
+<header><div><div class="panel-eyebrow">СЛУШАЕМ ВМЕСТЕ</div><h2 id="chat-title">Чат эфира</h2></div><span class="room-tag">Демо</span></header>
+<p class="subcopy">Слушайте и общайтесь на одном экране.</p>
+<ul id="messages" class="messages" role="log" aria-label="Сообщения тестового чата" aria-live="polite" tabindex="0"></ul>
+<form class="send" id="sendform"><input id="chatinput" aria-label="Сообщение" placeholder="Написать в чат…" maxlength="160" autocomplete="off"/><button class="pill" type="submit">Отправить</button></form>
+<div class="note">Сообщения видны только в этом окне и никуда не отправляются.</div>
+</section>
+<section class="surface queuebox" id="queue" aria-labelledby="queue-title"><div class="qhead"><div><div class="panel-eyebrow">ТРИ ДЕМОТРЕКА</div><h2 id="queue-title">Очередь эфира</h2><p class="subcopy" id="upcoming">Далее: Clean Soul</p></div><div class="actions"><button id="request" class="pill" type="button">＋ Предложить трек</button><button id="credits" class="pill" type="button">Авторы и лицензии</button></div></div><div class="track-list" id="tracks"></div><p class="subcopy" id="local-suggestion" hidden></p></section>
+<div id="toast" class="toast" role="status" hidden></div><audio id="audio" preload="none"></audio>
 </main></div>
+<dialog id="donate"><h3>Поддержать Радио Боря</h3><p>Это ссылка оригинальной станции на DonationAlerts. Демо не принимает платежи.</p><input id="donateUrl" aria-label="Ссылка на DonationAlerts" value="https://www.donationalerts.com/r/borik777" readonly><p id="donateStatus" role="status">Если копирование недоступно, выделите и скопируйте адрес вручную.</p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button><button id="copyDonate" class="pill" type="button">Скопировать ссылку</button></div></dialog>
 <dialog id="nick"><form id="nickform"><h3>Как к вам обращаться?</h3><p>Имя нужно только для сообщений в чате.</p><input id="name" aria-label="Ник" placeholder="Ваш ник" minlength="2" maxlength="24" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="submit">Войти в чат</button></div></form></dialog>
-<dialog id="ask"><form id="askform"><h3>Предложить трек</h3><p>Только демонстрация: запрос не отправляется заказчику или студии.</p><input id="suggest" aria-label="Название трека" placeholder="Исполнитель и название" maxlength="100" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="submit">Добавить в очередь</button></div></form></dialog>
+<dialog id="ask"><form id="askform"><h3>Предложить трек</h3><p>Только демонстрация: запрос не отправляется заказчику или студии.</p><input id="suggest" aria-label="Название трека" placeholder="Исполнитель и название" maxlength="100" required><div class="dialog-actions"><button class="pill close" type="button">Отмена</button><button class="pill" type="submit">Сохранить в демо</button></div></form></dialog>
 <dialog id="legal"><h3>Музыка в демо</h3><p id="creditsList"></p><div class="dialog-actions"><button class="pill close" type="button">Закрыть</button></div></dialog>
 <script>
 "use strict";
@@ -48,7 +116,7 @@ const peaks=[[0,0,12,29,26,15,15,22,30,25,25,26,33,31,41,44,49,45,36,46,56,61,47
 const themes={future:{label:"Future",copy:"Свет, глубина и ритм",rgb:[132,246,255],alt:[62,96,255],hot:[194,255,54]},classic:{label:"Classic",copy:"Нежный грув и жидкий свет",rgb:[255,134,218],alt:[241,59,135],hot:[255,190,224]},retro:{label:"Retro",copy:"Джаз и янтарные отражения",rgb:[255,204,120],alt:[172,64,134],hot:[255,156,53]}};
 const playIcon='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M8 5a2 2 0 0 1 3-.8l16 10.1a2 2 0 0 1 0 3.4L11 27.8A2 2 0 0 1 8 26z"/></svg>';
 const pauseIcon='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="7" height="22" rx="2"/><rect x="18" y="5" width="7" height="22" rx="2"/></svg>';
-let current=2, phase=0, mood="future", ever=false, token=0, busy=false, playing=false, dragging=false, burst=-1, noticeTimer,
+let current=2, remaining=2, mood="future", ever=false, token=0, busy=false, playing=false, dragging=false, burst=-1, noticeTimer,
     chatName="", deferred="", safeMessages=[["Радио","Какой трек включим следующим?"],["Ника","Пусть дальше будет джаз."],["Мирон","Вечер идеально лёг под этот ритм."]];
 const fmt=s=>Math.floor((s||0)/60)+":"+String(Math.floor((s||0)%60)).padStart(2,"0");
 const duration=()=>Number.isFinite(player.duration)&&player.duration>0?player.duration:tracks[current].time;
@@ -56,9 +124,10 @@ function notify(msg){const n=$("#toast");n.textContent=msg;n.hidden=false;clearT
 function updateUI(){
  const t=tracks[current];$("#introTitle").textContent=t.title;$("#introArtist").textContent=t.author+" · "+t.kind;
  $("#song").textContent=t.title;$("#artist").textContent=t.kind;
- $("#play").tabIndex=phase===0&&!playing?0:-1;$("#play").innerHTML=playIcon;$("#mini").innerHTML=playing?pauseIcon:playIcon;
+ $("#play").tabIndex=playing?-1:0;$("#play").innerHTML=playIcon;$("#mini").innerHTML=playing?pauseIcon:playIcon;
  $("#mini").setAttribute("aria-label",playing?"Пауза":"Продолжить воспроизведение");
- $("#transport").classList.toggle("active",ever||phase>0);
+ $("#next").disabled=remaining===0;
+ $("#upcoming").textContent=remaining>0?"Сейчас: "+t.title+" · Далее: "+tracks[(current+1)%tracks.length].title:"Сейчас: "+t.title+" · Конец демоочереди";
  for(const [i,b] of $$("#tracks .track").entries())b.setAttribute("aria-pressed",String(i===current));
  updateClock();
 }
@@ -76,8 +145,8 @@ function source(t){return "audio/"+t.local+".mp3?v=mobile1"}
 function resetCore(){
  burst=-1;stage.classList.remove("flash","notched");
 }
-function select(i){
- const before=playing||busy;token++;busy=false;player.pause();playing=false;resetCore();
+function select(i,forcePlay=false,advance=false){
+ const before=forcePlay||playing||busy;if(!advance)remaining=tracks.length-1;token++;busy=false;player.pause();playing=false;resetCore();
  current=i;player.src=source(tracks[i]);setMood(tracks[i].theme);updateUI();if(before)play(false);
 }
 async function play(flash){
@@ -95,8 +164,8 @@ async function play(flash){
   ever=true;playing=true;$("#toast").hidden=true;
   if(flash&&!reduced.matches){
     burst=performance.now();stage.classList.add("flash");
-    setTimeout(()=>{if(id===token&&playing){stage.classList.remove("flash");stage.classList.add("notched")}},610);
-  }else stage.classList.add("notched");
+    setTimeout(()=>{if(id===token&&playing){stage.classList.remove("flash");stage.classList.add("notched");if(document.activeElement===trigger)$("#mini").focus({preventScroll:true});}},610);
+  }else {stage.classList.add("notched");if(document.activeElement===trigger)$("#mini").focus({preventScroll:true});}
   updateUI();
  }catch(e){
   if(id===token){
@@ -111,11 +180,14 @@ async function play(flash){
 }
 $("#play").onclick=()=>play(true);$("#mini").onclick=()=>play(false);
 player.onpause=()=>{playing=false;resetCore();updateUI();};
-player.onended=()=>{playing=false;resetCore();updateUI();notify("Трек завершён. Выберите следующий в «Треках».");};
+function nextTrack(force=false){if(remaining===0)return;remaining--;select((current+1)%tracks.length,force,true);}
+$("#next").onclick=()=>nextTrack();
+player.onended=()=>{if(remaining){nextTrack(true);return;}playing=false;resetCore();updateUI();notify("Демоочередь завершилась. Выберите любой трек, чтобы продолжить.");};
 player.ontimeupdate=updateClock;player.onloadedmetadata=updateClock;player.onerror=()=>{if(ever)notify("Не удалось загрузить аудио.");};
 player.volume=.72;player.src=source(tracks[current]);
 $("#seek").addEventListener("input",()=>{dragging=true;$("#timer").textContent=fmt(duration()*$("#seek").value/1000);});
 $("#seek").addEventListener("change",()=>{if(player.readyState>0)player.currentTime=duration()*$("#seek").value/1000;dragging=false;updateClock();});
+$("#volume").addEventListener("input",e=>{player.volume=Number(e.target.value)/100;});
 $("#sound").onclick=()=>{player.muted=!player.muted;$("#sound").textContent=player.muted?"×":"◖))";$("#sound").setAttribute("aria-label",player.muted?"Вернуть звук":"Отключить звук");};
 for(const b of $$(".switch button"))b.onclick=()=>setMood(b.dataset.theme);
 for(const [i,t] of tracks.entries()){
@@ -126,24 +198,15 @@ for(const [i,t] of tracks.entries()){
  }
  b.onclick=()=>select(i);$("#tracks").append(b);
 }
-function showPhase(n){
- if(stage.dataset.phase!==String(n))stage.dataset.phase=n;phase=n;
- $(".tracks").inert=n!==1;$(".chatpanel").inert=n!==2;
- $$(".chapters button").forEach((el,i)=>el.setAttribute("aria-current",String(n===i)));
- $("#play").tabIndex=n===0&&!playing?0:-1;updateUI();
-}
-function fromScroll(){
- const p=Math.max(0,Math.min(2,window.scrollY/Math.max(1,window.innerHeight)));
- if(Math.round(p)!==phase)showPhase(Math.round(p));
-}
-addEventListener("scroll",fromScroll,{passive:true});addEventListener("resize",fromScroll,{passive:true});
-for(const b of $$(".chapters button"))b.onclick=()=>$("#anchor"+b.dataset.go).scrollIntoView({behavior:reduced.matches?"instant":"smooth"});
-function showMsg(){const l=$("#messages");l.replaceChildren();for(const [n,t] of safeMessages.slice(-4)){const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=n;s.textContent=t;li.append(b,s);l.append(li);}}
-function send(s){safeMessages.push([chatName,s]);$("#chatinput").value="";showMsg();}
+function appendMessage(n,t){const l=$("#messages"),li=document.createElement("li"),avatar=document.createElement("span"),block=document.createElement("div"),name=document.createElement("b"),copy=document.createElement("p");avatar.className="avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent=Array.from(n)[0]?.toUpperCase()||"•";name.textContent=n;copy.textContent=t;block.append(name,copy);li.append(avatar,block);l.append(li);while(l.children.length>50)l.firstElementChild.remove();}
+function send(s){appendMessage(chatName,s);$("#chatinput").value="";$("#messages").scrollTop=$("#messages").scrollHeight;$("#chatinput").focus();}
 $("#sendform").onsubmit=e=>{e.preventDefault();const s=$("#chatinput").value.trim();if(!s)return;if(!chatName){deferred=s;$("#nick").showModal();return;}send(s);};
 $("#nickform").onsubmit=e=>{e.preventDefault();chatName=$("#name").value.trim();if(chatName.length<2)return;$("#nick").close();if(deferred){send(deferred);deferred="";}};
+$("#support").onclick=()=>$("#donate").showModal();
+$("#donateUrl").onclick=e=>e.target.select();
+$("#copyDonate").onclick=async()=>{const el=$("#donateUrl");try{await navigator.clipboard.writeText(el.value);$("#donateStatus").textContent="Ссылка скопирована.";}catch{el.focus();el.select();$("#donateStatus").textContent="Скопируйте выделенную ссылку вручную.";}}; 
 $("#request").onclick=()=>$("#ask").showModal();
-$("#askform").onsubmit=e=>{e.preventDefault();if(!$("#suggest").value.trim())return;$("#ask").close();$("#suggest").value="";notify("Демо: предложение принято, ничего не отправлено.");};
+$("#askform").onsubmit=e=>{e.preventDefault();if(!$("#suggest").value.trim())return;const label=$("#suggest").value.trim();$("#ask").close();$("#suggest").value="";$("#local-suggestion").hidden=false;$("#local-suggestion").textContent="Ваше предложение: "+label+" (не отправлено)";notify("Предложение сохранено в этом окне.");};
 $("#credits").onclick=()=>$("#legal").showModal();
 for(const el of $$(".close"))el.onclick=()=>el.closest("dialog").close();
 for(const t of tracks){
@@ -161,7 +224,7 @@ function level(){
 const sparks=Array.from({length:34},(_,i)=>({a:i*2.399963,dr:.18+(i%11)*.064,r:1+(i%4)*1.14,k:(i%7)*.09}));
 function draw(now){
  if(!W||!H)return;ctx.clearRect(0,0,W,H);
- const th=themes[mood],post=Math.max(0,Math.min(2,window.scrollY/Math.max(1,innerHeight)));
+ const th=themes[mood],post=0;
  const energy=level(), live=playing?player.currentTime:ever?player.currentTime:now/1550;
  const t=reduced.matches?0:live, cx=W*(.51+post*.10),cy=H*(.49-post*.063);
  const stretch=Math.min(W*.54,H*.84),bright=playing?energy*.8+.2:ever?.12:.35;
@@ -202,6 +265,7 @@ function draw(now){
  }
 }
 function tick(t){if(t-last>=27){last=t;draw(t);}requestAnimationFrame(tick);}
-showMsg();showPhase(0);dimensions();setMood("future");requestAnimationFrame(tick);
+{const log=$("#messages");log.setAttribute("aria-live","off"); for(const [name,message] of safeMessages)appendMessage(name,message);log.setAttribute("aria-live","polite");}
+updateUI();dimensions();setMood("future");requestAnimationFrame(tick);
 </script>
 </body></html>
